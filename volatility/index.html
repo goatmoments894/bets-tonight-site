@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10141f">
+<title>Tremor</title>
+<meta name="description" content="Stocks that may move much more than they usually do, checked every weekday morning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c2436'/%3E%3Cpath d='M4 16h5M27 16h1M12 12v8M16 5v22M20 10v12M24 14v4' stroke='%23ffb454' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10141f;--panel:#171d2b;--lift:#1f273a;--line:#2b3549;--ink:#eaeef7;--mut:#a3afc6;--calm:#7387b3;--warm:#ffb454;--hot:#ff6b5e;--pick:#9cc0ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button,input,select{font:inherit;color:inherit}a{color:inherit}
+.m{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.sm{font-size:14px}
+:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+.wrap{max-width:1440px;margin:auto;padding:0 clamp(16px,3vw,40px)}
+header{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+#when{margin-left:auto;text-align:right}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px clamp(24px,4vw,64px);align-items:end;padding-block:clamp(16px,3vw,40px) clamp(24px,3vw,40px)}
+h1{font-size:clamp(32px,4.2vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+.top p{margin-top:14px;max-width:46ch;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dayc{background:var(--panel);padding:12px;min-height:150px}.dayc h3{font-size:14px;font-weight:500}.dayc h3 span{color:var(--mut);display:block;font-weight:400}
+.dayc.shut{background:var(--bg)}
+.dayc button{display:flex;align-items:center;gap:6px;width:100%;min-height:32px;border:0;background:none;padding:0;cursor:pointer;font-weight:500;font-size:15px;text-align:left}
+.dayc button:hover{color:var(--warm)}.dayc button i{flex:none;width:8px;height:8px;border-radius:50%;border:2px solid var(--warm)}.dayc button.sure i{background:var(--warm)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.key span{display:flex;align-items:center;gap:7px}.key i{width:8px;height:8px;border-radius:50%;border:2px solid var(--warm)}.key .f{background:var(--warm)}
+.note{border:1px solid var(--warm);border-radius:10px;padding:12px 16px;margin-bottom:20px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer;font-weight:500}
+.tabs button span{margin-left:6px;font-size:13px}.tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{background:var(--lift);color:var(--ink)}
+.find{margin-left:auto;display:flex;gap:8px}
+.find input,.find select{height:44px;border:1px solid #66738f;border-radius:9px;background:var(--panel);padding:0 12px;font-size:16px}.find input{width:190px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,500px);gap:clamp(20px,2.4vw,36px);align-items:start;padding-block:22px 56px}
+.lead{color:var(--mut);max-width:70ch;padding-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(150px,1.8fr) 116px;gap:4px 20px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px;cursor:pointer}
+.row:hover{background:var(--panel)}.row[aria-pressed=true]{background:var(--lift);box-shadow:inset 3px 0 var(--pick)}
+.row b{font-size:18px;font-weight:600;letter-spacing:-.01em}.row small{display:block;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row svg{display:block;width:100%;height:52px}
+.pc{font-size:24px;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.gauge{position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:8px}.gauge i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--warm)}.gauge u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.why{grid-column:1/-1;font-size:14px;color:var(--mut)}.why em{display:block;font-style:normal;color:var(--hot)}
+.det{position:sticky;top:78px;max-height:calc(100vh - 94px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;scrollbar-width:thin}
+.det h2{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}.dh{display:flex;justify-content:space-between;gap:16px;align-items:start}.dh .r{text-align:right}
+.dh .m{font-size:22px}
+.say{font-size:19px;line-height:1.4;margin:18px 0 4px;text-wrap:pretty}.say strong{font-weight:600;color:var(--warm)}
+.det h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+.plot{position:relative}.plot svg{display:block;width:100%;overflow:visible;touch-action:pan-y}.plot text{font:12px "Geist Mono",monospace;fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#10141f;border-radius:7px;padding:7px 10px;font-size:13px;line-height:1.4;white-space:nowrap;z-index:3}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 20px;font-size:15px}.facts dt{color:var(--mut)}.facts dd{margin:0;text-align:right}
+.warn{background:#3a2024;border-radius:9px;padding:10px 14px;margin-top:16px}
+.news a{display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;border-top:1px solid var(--line);text-decoration:none}.news a:hover{color:var(--pick)}
+.go{display:flex;gap:8px;margin-top:18px}.go a{flex:1;text-align:center;min-height:44px;line-height:44px;border-radius:9px;background:var(--lift);text-decoration:none;font-weight:500}.go a:hover{background:var(--line)}
+.x{display:none}
+.nav{display:flex;gap:4px}.nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:500}.nav a:hover{color:var(--ink)}.nav a[aria-current]{background:var(--lift);color:var(--ink)}
+body[data-v=check] .today,body:not([data-v=check]) .check{display:none!important}
+.check{padding-bottom:64px}.check h2{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.15}.check section{padding-block:clamp(28px,3.4vw,48px);border-top:1px solid var(--line)}.check section>p{color:var(--mut);max-width:68ch;margin-top:10px}
+.verdict{padding-block:clamp(20px,3vw,44px) clamp(28px,3.4vw,48px)}.verdict h1{max-width:18ch}.verdict p{margin-top:16px;max-width:62ch;font-size:18px;color:var(--mut)}
+.spot{display:grid;gap:22px;margin-top:26px}.spot>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;align-items:center}.spot b{font-weight:600}
+.hb{display:flex;align-items:center;gap:12px;height:26px}.hb i{width:calc(var(--w)*70%);flex:none;height:14px;border-radius:0 4px 4px 0;background:var(--warm);min-width:2px}.hb.any i{background:var(--calm)}.hb span{white-space:nowrap}
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(24px,3vw,48px);margin-top:20px;align-items:start}
+.act{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:2px 16px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:13px 12px;cursor:pointer}.act:hover{background:var(--panel)}.act[aria-pressed=true]{background:var(--lift);box-shadow:inset 3px 0 var(--pick)}
+.act.h{cursor:default;border:0;padding-block:0 8px;color:var(--mut);font-size:14px;background:none}.act .n{text-align:right}.act .v{font-size:14px}.v.loses{color:var(--hot)}.v.unproven{color:var(--mut)}.v.works{color:#7fe0b0}
+.side{position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.side h3{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:8px}.lg span{display:flex;align-items:center;gap:7px}.lg i{width:16px;height:3px;border-radius:2px;background:var(--warm)}.lg .o{background:var(--calm)}
+.scroll{overflow-x:auto;margin-top:20px}.scroll table{min-width:640px}.scroll td:nth-child(2),.scroll th:nth-child(2),.scroll td:nth-child(3),.scroll th:nth-child(3){text-align:left}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,5vw,80px);margin-top:20px}.use h3{font-size:17px;font-weight:600;margin-bottom:6px}.use p{color:var(--mut);max-width:58ch}
+.btn{min-height:44px;margin-top:14px;padding:0 16px;border:0;border-radius:9px;background:var(--lift);font-weight:500;cursor:pointer}.btn:hover{background:var(--line)}
+.foot{border-top:1px solid var(--line);padding-block:36px 56px}.foot .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,80px)}
+.foot h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}.foot p+p{margin-top:12px}.foot p{max-width:62ch;color:var(--mut)}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-size:14px}
+.trace{animation:draw .9s cubic-bezier(.2,.7,.2,1) both}@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.trace{animation:none}}
+@media (max-width:1080px){.top{grid-template-columns:1fr}.main{grid-template-columns:1fr}
+.det{display:none}.det.open{display:block;position:fixed;inset:0;z-index:20;max-height:none;border:0;border-radius:0;padding:16px 16px 40px;overscroll-behavior:contain}
+.det.open .x{display:block;position:sticky;top:0;z-index:4;width:100%;min-height:48px;margin-bottom:16px;border:0;border-radius:9px;background:var(--lift);font-weight:500;cursor:pointer}}
+@media (max-width:900px){.try,.use{grid-template-columns:1fr}.side{position:static}}
+@media (max-width:700px){.hb i{width:calc(var(--w)*36%)}.spot>div{grid-template-columns:1fr}.act{grid-template-columns:minmax(0,1fr) 74px 74px;gap:2px 10px;padding-inline:8px}.week{display:flex;overflow-x:auto;scroll-snap-type:x proximity}.dayc{flex:0 0 132px;scroll-snap-align:start;min-height:120px}
+.find{margin:0;width:100%}.find input{flex:1}.find select{max-width:46%}.bar .wrap{gap:8px}.row{grid-template-columns:minmax(0,1fr) 96px;padding-inline:4px}.row .tr{grid-column:1/-1;grid-row:2}
+.foot .wrap{grid-template-columns:1fr}#when{margin-left:0;text-align:left;width:100%}}
+</style></head><body>
+<div class="wrap"><header>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h4M29 16h0M11 12v8M16 4v24M21 9v14M26 14v4" stroke="#ffb454" stroke-width="2.8" stroke-linecap="round"/></svg>Tremor</div>
+<nav class="nav" aria-label="Pages"><a href="#">Today’s lists</a><a href="#check">Does it work?</a></nav><p id="when" class="sm mut"></p></header>
+<div id="notes"></div>
+<section class="top today"><div><h1 id="head">Reading this morning’s lists</h1><p id="sub"></p></div>
+<div><div class="week" id="week"></div><div class="key sm mut"><span><i class="f"></i>Results date announced</span><span><i></i>Estimated from last year, check it</span></div></div></section></div>
+<div class="bar today"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div>
+<div class="find"><input id="q" type="search" placeholder="Search all lists" aria-label="Search all lists by ticker or name"><select id="sort" aria-label="Sort by"><option value="chance">Highest chance</option><option value="now">Shaking most now</option><option value="due">Results first</option><option value="price">Lowest price</option></select></div></div></div>
+<main class="wrap check" id="check"></main>
+<main class="wrap main today"><section><p class="lead" id="lead"></p><div id="list"></div></section><aside class="det" id="det" aria-live="polite"></aside></main>
+<section class="foot today"><div class="wrap"><div><h2>How to read it</h2>
+<p>Each trace works like a seismograph. A taller bar means the stock covered more ground that day, compared with its own normal day. The chance is how often stocks in the same situation went on to have at least one day of 3 times their usual range within 5 sessions.</p>
+<p>It measures how much a stock may move, never whether it goes up or down. In testing on 2025 and 2026, quiet stocks with results coming up finished higher 5 days later 51% of the time.</p>
+<p>Information, not advice to buy or sell. Prices from Yahoo Finance, filings from the SEC, short interest from FINRA.</p></div>
+<div><h2>How past lists did</h2><div id="past"></div></div></div></section>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const LISTS={quiet:["Quiet now","Calm today, but their situation often comes before a jump. Mostly companies about to publish results."],
+moving:["Already moving","These have already started. Big days tend to come in clusters, so another one is more likely than usual."],
+otc:["Pink sheets","Traded outside the main exchanges. Thin trading and frequent pump-and-dump scams: you may not be able to sell when you want."],
+out:["Left out","Companies that look bankrupt, closing down or being bought, going by recent headlines. Their price jumps for reasons that rarely repeat."]};
+const SHUT=["2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"];
+const day=(s,o)=>new Date(s+"T12:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o}),iso=n=>new Date(n*864e5).toISOString().slice(0,10),SH={day:"numeric",month:"short"};
+const pct=(x,d=0)=>(100*x).toFixed(d)+"%",money=p=>"$"+(p>=1000?Math.round(p).toLocaleString("en-US"):p>=1?p.toFixed(2):p.toPrecision(2)),big=v=>v>=1e9?"$"+(v/1e9).toFixed(1)+"bn":v>=1e6?"$"+(v/1e6).toFixed(v<1e7?1:0)+"m":"$"+Math.round(v/1e3)+"k";
+const col=v=>v>=3?"var(--hot)":v>=2?"var(--warm)":"var(--calm)";
+let D,tab="quiet",pick=null;
+const all=()=>Object.keys(LISTS).flatMap(k=>D[k].map(x=>({...x,list:k})));
+
+function trace(x,w,h,top){ // mirrored bars around the middle line, height = that day's range in times its usual day
+  const n=x.moves.length,s=w/n,m=h/2;
+  return x.moves.map((v,i)=>{const a=Math.max(1,Math.min(v,top)/top*(m-1));return `<rect x="${(i*s+s*.18).toFixed(1)}" y="${(m-a).toFixed(1)}" width="${(s*.64).toFixed(1)}" height="${(2*a).toFixed(1)}" rx="${Math.min(1.6,s*.3).toFixed(1)}" fill="${col(v)}"/>`}).join("");
+}
+function signs(x){ // the reasons in plain words, with the exact figures
+  const w=x.why.filter(v=>!/^(results due|moved|volume)/.test(v)),mv=x.moves[x.moves.length-1];
+  if(x.why.some(v=>v.startsWith("volume")))w.unshift(`volume ${x.volx>=10?Math.round(x.volx):x.volx.toFixed(1)} times usual`);
+  if(x.why.some(v=>v.startsWith("moved")))w.unshift(`moved ${mv.toFixed(1)} times its usual day`);
+  if(x.due)w.unshift((x.sure?"results on ":"results around ")+day(x.due,SH));
+  return w.join(", ").replace(/^./,c=>c.toUpperCase());
+}
+function alarms(x){ // things to know before anything else
+  const a=[],hi=Math.max(...x.closes),now=x.closes[x.closes.length-1],f=1-now/hi,w=x.warn.filter(v=>v!=="payout"||x.warn.length>1);
+  if(f>=.7)a.push(`Down ${f>.99?"over 99%":pct(f)} from ${money(hi)} on ${day(iso(x.days[x.closes.indexOf(hi)]),SH)}`);
+  if(x.split){const [d,n,o]=x.split;a.push(n<o?`1-for-${+(o/n).toFixed(2)} reverse split on ${day(d,SH)}`:`${+(n/o).toFixed(2)}-for-1 split on ${day(d,SH)}`)}
+  if(w.length)a.push("In the news: "+w.join(", "));
+  if(x.news&&!x.news.length)a.push("No news found");
+  return a;
+}
+function row(x){
+  const base=D.base[x.kind]/100,al=alarms(x);
+  return `<button class="row" data-s="${esc(x.sym)}" aria-pressed="${pick===x.sym}"><span><b>${esc(x.sym)}</b><small>${esc(x.name)||"&nbsp;"}</small></span>
+<span class="tr"><svg class="trace" viewBox="0 0 320 52" preserveAspectRatio="none" role="img" aria-label="Daily movement over the last 3 months">${trace(x,320,52,5)}</svg></span>
+<span><span class="pc m">${pct(x.chance)}</span><span class="gauge" style="display:block"><i style="width:${100*x.chance}%"></i><u style="left:${100*base}%"></u></span></span>
+<span class="why">${esc(signs(x))||"No single reason stands out"}${al.length?`<em>${esc(al.join(". "))}</em>`:""}</span></button>`;
+}
+function list(){
+  const q=$("#q").value.trim().toLowerCase(),by=$("#sort").value;
+  let L=q?all().filter(x=>(x.sym+" "+x.name).toLowerCase().includes(q)):D[tab].slice();
+  const last=x=>x.moves.slice(-5).reduce((a,b)=>a+b)/5;
+  L.sort({chance:(a,b)=>b.chance-a.chance,now:(a,b)=>last(b)-last(a),due:(a,b)=>(a.due||"9").localeCompare(b.due||"9")||b.chance-a.chance,price:(a,b)=>a.price-b.price}[by]);
+  const k=L[0]?.kind==="otc"||tab==="otc"?"otc":"listed";
+  $("#lead").innerHTML=q?`${L.length} ${L.length===1?"match":"matches"} across all lists.`:`${LISTS[tab][1]}${tab==="out"?"":` The white mark on each gauge is an ordinary ${tab==="otc"?"pink sheet ":""}stock: ${D.base[k]}%.`}`;
+  $("#list").innerHTML=L.map(row).join("")||`<p class="mut">${q?"Nothing on today’s lists matches. Only stocks showing a sign today appear here.":"No stocks in this list today."}</p>`;
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",!q&&b.dataset.t===tab));
+  return L;
+}
+function detail(x){
+  const W=452,H=170,P=96,top=Math.max(4,Math.min(8,Math.max(...x.moves))),n=x.moves.length,s=W/n,m=H/2,y3=3/top*(m-1);
+  const lo=Math.min(...x.closes),hi=Math.max(...x.closes),py=c=>6+(P-12)*(1-(c-lo)/(hi-lo||1)),line=x.closes.map((c,i)=>`${(i*s+s/2).toFixed(1)},${py(c).toFixed(1)}`).join(" ");
+  const base=D.base[x.kind]/100,t=x.chance/base,tv=encodeURIComponent(x.sym),wild=3*x.usual,ch=x.chg;
+  const res=x.due?`${day(x.due,{weekday:"short",...SH})}${x.sure?"":", estimate"}`:"None expected in 3 weeks";
+  $("#det").innerHTML=`<button class="x" type="button">Back to the list</button>
+<div class="dh"><div><h2>${esc(x.sym)}</h2><p class="mut">${esc(x.name)}</p></div><div class="r"><div class="m">${money(x.price)}</div><p class="mut sm">${ch>=0?"up":"down"} ${pct(Math.abs(ch),1)} that day</p></div></div>
+<p class="say"><strong>${pct(x.chance)} chance</strong> of a day covering ${wild<1?pct(wild)+" or more":"more than its whole price"} within 5 sessions. ${t>=1.5?`That is ${t.toFixed(t<10?1:0)} times an ordinary ${x.kind==="otc"?"pink sheet ":""}stock.`:"Close to an ordinary stock."}</p>
+<p class="sm mut">Up or down: this can’t tell.</p>
+${alarms(x).filter(v=>v!=="No news found").length?`<p class="warn">${esc(alarms(x).filter(v=>v!=="No news found").join(". "))}.</p>`:""}
+<h3>Daily movement, in times its usual day</h3><div class="plot" id="p1"><svg viewBox="0 0 ${W} ${H+18}"><g class="trace">${trace(x,W,H,top)}</g>
+${[-1,1].map(k=>`<line x1="0" x2="${W}" y1="${m+k*y3}" y2="${m+k*y3}" stroke="var(--hot)" stroke-dasharray="3 5" opacity=".7"/>`).join("")}<text x="0" y="${m-y3-6}" style="fill:var(--ink)">3 times usual</text>
+<text x="0" y="${H+15}">${day(iso(x.days[0]),SH)}</text><text x="${W}" y="${H+15}" text-anchor="end">${day(iso(x.days[n-1]),SH)}</text><line id="c1" y1="0" y2="${H}" stroke="var(--ink)" opacity="0"/></svg><div class="tip" hidden></div></div>
+<h3>Price</h3><div class="plot" id="p2"><svg viewBox="0 0 ${W} ${P}"><polyline class="trace" points="${line}" fill="none" stroke="var(--pick)" stroke-width="2" stroke-linejoin="round"/><line id="c2" y1="0" y2="${P}" stroke="var(--ink)" opacity="0"/></svg>
+<div class="sm mut" style="display:flex;justify-content:space-between"><span>Low ${money(lo)}</span><span>High ${money(hi)}</span></div></div>
+<h3>What stands out</h3><dl class="facts"><dt>Signs</dt><dd>${esc(signs(x))||"Nothing on its own"}</dd><dt>Next results</dt><dd>${res}</dd><dt>Usual day covers</dt><dd class="m">${pct(x.usual,1)}</dd><dt>Volume that day</dt><dd class="m">${x.volx>=10?Math.round(x.volx):x.volx.toFixed(1)}x usual</dd><dt>Traded a day</dt><dd class="m">${big(x.dv)}</dd><dt>Days for short sellers to buy back</dt><dd class="m">${esc(x.short)}</dd></dl>
+<h3>News</h3><div class="news">${x.news===null?'<p class="mut">The news feed failed this morning. Check it yourself.</p>':x.news.length?x.news.filter(v=>/^https:\/\//.test(v[2])).sort((a,b)=>b[1].localeCompare(a[1])).map(v=>`<a href="${esc(v[2])}" target="_blank" rel="noopener noreferrer"><span>${esc(v[0])}</span><span class="mut sm">${day(v[1],SH)}, open story</span></a>`).join(""):'<p class="mut">No recent stories found. A big move without a known reason calls for extra care.</p>'}${x.tags.length?`<p class="mut sm">Headlines mention: ${esc(x.tags.join(", "))}</p>`:""}</div>
+<div class="go"><a href="https://www.tradingview.com/symbols/${tv}/" target="_blank" rel="noopener noreferrer">TradingView</a><a href="https://finance.yahoo.com/quote/${encodeURIComponent(x.sym.replace(".","-"))}/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></div>`;
+  const tip=$("#p1 .tip"),show=e=>{const b=$("#p1 svg").getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left)/b.width*n))),X=i*s+s/2;
+    for(const c of ["#c1","#c2"]){$(c).setAttribute("x1",X);$(c).setAttribute("x2",X);$(c).setAttribute("opacity",.5)}
+    tip.hidden=false;tip.innerHTML=`<b>${day(iso(x.days[i]),SH)}</b><br>${x.moves[i].toFixed(1)}x its usual day<br>closed at ${money(x.closes[i])}`;tip.style.top="0";tip.style.left=Math.max(0,Math.min(b.width-tip.offsetWidth,X/W*b.width+(i<n/2?12:-tip.offsetWidth-12)))+"px"},
+    hide=()=>{tip.hidden=true;$("#c1").setAttribute("opacity",0);$("#c2").setAttribute("opacity",0)};
+  for(const p of ["#p1","#p2"]){const v=$(p+" svg");v.onpointermove=v.onpointerdown=show;v.onpointerleave=hide}
+  $("#det .x").onclick=shut;
+}
+let from=null;
+function open_(sym,user){
+  const x=all().find(v=>v.sym===sym);if(!x)return;
+  pick=sym;detail(x);$("#det").scrollTop=0;
+  document.querySelectorAll(".row").forEach(r=>r.setAttribute("aria-pressed",r.dataset.s===sym));
+  if(user){history.replaceState(null,"","#"+encodeURIComponent(sym));from=document.activeElement;$("#det").classList.add("open");if(innerWidth<=1080){document.body.style.overflow="hidden";$("#det .x").focus()}}
+}
+function shut(){$("#det").classList.remove("open");document.body.style.overflow="";history.replaceState(null,"",location.pathname);from?.focus()}
+addEventListener("keydown",e=>e.key==="Escape"&&$("#det").classList.contains("open")&&shut());
+addEventListener("resize",()=>{if(innerWidth>1080)document.body.style.overflow=""});
+function week(){
+  const by={};for(const x of [...D.quiet,...D.moving,...D.otc])if(x.due)(by[x.due]=by[x.due]||[]).push(x);
+  let n=Date.parse(D.close)/864e5,out=[];
+  const now=Math.floor(Date.now()/864e5);n=Math.max(n,now-1);
+  while(out.length<6){n++;const w=new Date(n*864e5).getUTCDay();if(w%6)out.push(iso(n))}
+  $("#week").innerHTML=out.map(d=>{const off=SHUT.includes(d),L=(by[d]||[]).sort((a,b)=>b.chance-a.chance);
+    return `<div class="dayc${off?" shut":""}"><h3>${day(d,{weekday:"short"})}<span>${day(d,SH)}</span></h3>${off?'<p class="sm mut">Market closed</p>':L.map(x=>`<button class="${x.sure?"sure":""}" data-s="${esc(x.sym)}"><i></i>${esc(x.sym)}</button>`).join("")}</div>`}).join("");
+}
+function start(){
+  const n=D.quiet.length+D.moving.length+D.otc.length,res=[...D.quiet,...D.moving,...D.otc].filter(x=>x.due).length,b=new Date(D.built);
+  $("#when").textContent=`Prices at the close of ${day(D.close,{weekday:"long",...SH})}. Updated ${b.toLocaleString("en-GB",{...SH,hour:"2-digit",minute:"2-digit"})}`;
+  $("#head").textContent=`${n} stocks could shake more than usual`;
+  $("#sub").textContent=`Picked from ${(D.checked.listed+D.checked.otc).toLocaleString("en-US")} US stocks that trade enough. ${res} of them have results coming up, the sign that has worked best.`;
+  const old=(Date.now()-b)/864e5,N=[];
+  if(old>4)N.push(`These lists are ${Math.floor(old)} days old. The morning update has not run, so don’t rely on them.`);
+  if(D.news_lost)N.push(`News could not be read for ${D.news_lost} stocks today. Warnings such as bankruptcy or a buyout may be missing.`);
+  $("#notes").innerHTML=N.map(t=>`<p class="note">${t}</p>`).join("");
+  $("#tabs").innerHTML=Object.keys(LISTS).map(k=>`<button role="tab" data-t="${k}">${LISTS[k][0]}<span class="m">${D[k].length}</span></button>`).join("");
+  $("#past").innerHTML=D.past.length?`<table><thead><tr><th>List</th><th>Finished</th><th>Said</th><th>Happened</th></tr></thead><tbody>${D.past.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="m"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="sm" style="margin-top:12px">Said is the average chance given. Happened is how many really had a wild day.</p>`:"<p>Every stock listed here is checked 5 sessions later, and the score appears in this spot. The first results arrive about a week after the lists began on 31 December 2026.</p>";
+  week();
+  view();
+  const h=decodeURIComponent(location.hash.slice(1)),x=all().find(v=>v.sym===h);if(x)tab=x.list;
+  const L=list();open_(x?h:L[0]?.sym,!!x);
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;$("#q").value="";const L=list();if(L[0]&&innerWidth>1080)open_(L[0].sym)};
+$("#list").onclick=$("#week").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const x=all().find(v=>v.sym===b.dataset.s);if(!$("#q").value&&x.list!==tab){tab=x.list;list()}open_(b.dataset.s,true)};
+$("#q").oninput=$("#sort").onchange=list;
+// ---- Does it work?
+const NM={quiet:"Quiet now",moving:"Already moving",otc:"Pink sheets"},VD={works:"Works",loses:"Lost money",unproven:"Not proven"},sg=(x,d=2)=>(x<0?"−":"+")+Math.abs(100*x).toFixed(d)+"%";
+let R=null,cl="quiet",ca="buy5",more=false;
+function view(){
+  const c=location.hash==="#check";document.body.dataset.v=c?"check":"today";
+  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")===(c?"#check":"#")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(!c)return;
+  if(R)return check();
+  $("#check").innerHTML='<div class="verdict"><p>Loading the test</p></div>';
+  fetch("replay.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{R=d;check()}).catch(e=>{console.error(e);$("#check").innerHTML='<div class="verdict"><h1>The test didn’t load</h1><p>Check your connection and reload the page.</p></div>'});
+}
+function check(){
+  const K=Object.keys(NM),L=R.lists,win=K.flatMap(k=>Object.entries(L[k].acts).filter(([,a])=>a.verdict==="works").map(([a])=>[k,a])),tot=K.length*Object.keys(R.acts).length;
+  const mx=Math.max(...K.flatMap(k=>[L[k].hit,L[k].said]))*1.02,hb=(v,c,t)=>`<div class="hb ${c}"><i style="--w:${v/mx}"></i><span class="sm"><span class="m">${pct(v)}</span> ${t}</span></div>`;
+  $("#check").innerHTML=`<div class="verdict"><h1>${win.length?`It finds wild stocks, and ${win.length} of ${tot} ways to act on it paid`:"It finds wild stocks, but acting on them hasn’t paid"}</h1>
+<p>We rebuilt the lists for every trading day from ${day(iso(L.quiet.from),{month:"long",year:"numeric"})} to ${day(iso(L.quiet.to),{month:"long",year:"numeric"})}, using only what was known each day, then acted on all of them. ${win.length?"":`None of the ${tot} combinations tested passed.`}</p></div>
+<section><h2>Does it find the wild ones?</h2><p>Yes. Share of stocks that had a day of at least 3 times their usual range within 5 sessions.</p>
+<div class="spot">${K.map(k=>`<div><b>${NM[k]}</b><div>${hb(L[k].hit,"",`on the list (we said ${pct(L[k].said)})`)}${hb(L[k].any,"any","of similar stocks")}</div></div>`).join("")}</div></section>
+<section><h2>Could you have made money from it?</h2><p>Six simple rules, applied to all 10 stocks on a list every day. Costs are taken off: ${pct(R.cost.listed,1)} per trade, or ${pct(R.cost.otc)} for pink sheets. The average counts every listed stock, with 0% when a rule never entered.</p>
+<div class="tabs" id="cls" style="margin-top:18px">${K.map(k=>`<button data-k="${k}" aria-pressed="${k===cl}" aria-selected="${k===cl}">${NM[k]}</button>`).join("")}</div>
+<div class="try"><div id="acts"></div><div class="side" id="side"></div></div>
+<p class="sm">“Works” needs a profit after costs in both years, a better result than similar stocks, and a gain too steady to be luck. “Lost money” means a loss in both years.</p></section>
+<section><h2>How the live lists are doing</h2><div id="live"></div></section>
+<section><h2>What you can use it for</h2><div class="use"><div><h3>Knowing where not to get caught</h3><p>If you own a stock on these lists, or plan to buy one, expect a much bigger swing than normal. A smaller amount, or waiting until results are out, are ways to limit that.</p></div>
+<div><h3>Not as a buy or sell signal</h3><p>The big move goes either way about as often. Until a rule here says “Works” in the test and in the live lists, there is no evidence that trading the lists makes money.</p></div>
+<div><h3>What the test leaves out</h3><p>Companies that have disappeared are missing, so buying was probably worse than shown. Betting against a stock also costs a borrowing fee, and is often impossible for the wildest ones. Your losses can be larger than what you put in.</p></div>
+<div><h3>What it can’t check</h3><p>Options are the usual way to bet on a big move in any direction, but there is no free record of past option prices. The old lists also couldn’t remove bankrupt or bought companies by reading the news, as today’s do.</p></div></div></section>`;
+  acts();live();
+}
+function acts(){
+  const A=R.lists[cl].acts,end=a=>a.curve[a.curve.length-1][1];
+  document.querySelectorAll("#cls button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.k===cl);b.setAttribute("aria-pressed",b.dataset.k===cl)});
+  $("#acts").innerHTML=`<div class="act h"><span>Rule</span><span class="n">Average per stock</span><span class="n">€100 became</span></div>`+Object.keys(R.acts).map(k=>`<button class="act" data-a="${k}" aria-pressed="${k===ca}"><span>${esc(R.acts[k])}</span><span class="n m">${sg(A[k].avg)}</span><span class="n m">€${Math.round(end(A[k]))}</span><span class="v ${A[k].verdict}">${VD[A[k].verdict]}</span></button>`).join("");
+  const a=A[ca],W=440,H=210,l=36,pts=[a.curve,a.baseCurve],hi=Math.max(110,...pts.flat().map(p=>p[1])),n=a.curve.length,X=i=>l+(W-l-6)*i/(n-1),Y=v=>8+(H-16)*(1-v/hi),st=hi>260?100:50,path=c=>c.map((p,i)=>`${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+  let g="";for(let v=0;v<=hi;v+=st)g+=`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"${v===100?' style="stroke:var(--mut)" stroke-dasharray="3 5"':""}/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  $("#side").innerHTML=`<h3>${esc(R.acts[ca])}</h3><div class="lg"><span><i></i>${NM[cl]} list</span><span><i class="o"></i>Same rule on similar stocks</span></div>
+<div class="plot" id="p3"><svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="Value of 100 euros over time">${g}<polyline points="${path(a.baseCurve)}" fill="none" stroke="var(--calm)" stroke-width="2"/><polyline class="trace" points="${path(a.curve)}" fill="none" stroke="var(--warm)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="${l}" y="${H+13}">${day(iso(a.curve[0][0]),{month:"short",year:"numeric"})}</text><text x="${W}" y="${H+13}" text-anchor="end">${day(iso(a.curve[n-1][0]),{month:"short",year:"numeric"})}</text><line id="c3" y1="0" y2="${H}" stroke="var(--ink)" opacity="0"/></svg><div class="tip" hidden></div></div>
+<dl class="facts" style="margin-top:18px"><dt>Trades made</dt><dd class="m">${a.acted.toLocaleString("en-US")}</dd><dt>Trades that won</dt><dd class="m">${pct(a.win)}</dd><dt>Average in 2025</dt><dd class="m">${sg(a.y[0])}</dd><dt>Average in 2026</dt><dd class="m">${sg(a.y[1])}</dd><dt>Same rule, similar stocks</dt><dd class="m">${sg(a.base)}</dd><dt>One in ten was worse than</dt><dd class="m">${sg(a.bad,0)}</dd></dl>`;
+  const v=$("#p3 svg"),tip=$("#p3 .tip");
+  v.onpointermove=v.onpointerdown=e=>{const b=v.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)/b.width*W-l)/(W-l-6)*(n-1))));$("#c3").setAttribute("x1",X(i));$("#c3").setAttribute("x2",X(i));$("#c3").setAttribute("opacity",.5);tip.hidden=false;tip.innerHTML=`<b>${day(iso(a.curve[i][0]),{...SH,year:"numeric"})}</b><br>The list: €${Math.round(a.curve[i][1])}<br>Similar stocks: €${Math.round(a.baseCurve[i][1])}`;tip.style.top="0";tip.style.left=Math.max(0,Math.min(b.width-tip.offsetWidth,X(i)/W*b.width+(i<n/2?12:-tip.offsetWidth-12)))+"px"};
+  v.onpointerleave=()=>{tip.hidden=true;$("#c3").setAttribute("opacity",0)};
+}
+function live(){
+  const V=D.live;if(!V){$("#live").innerHTML='<p class="mut">The live record starts with the next morning update.</p>';return}
+  const K=Object.keys(NM),n=K.reduce((a,k)=>a+V.lists[k].n,0),f=K.reduce((a,k)=>a+V.lists[k].done,0),x=v=>v==null?"–":sg(v);
+  $("#live").innerHTML=`<p class="mut" style="margin-top:10px;max-width:68ch">This is the test that counts, because nobody knew the answers when the lists were made. ${n} listed so far, ${f} finished. ${f<100?"Too few to judge: wait for at least 100 finished stocks.":""}</p>`+
+  (f?`<div class="scroll"><table><thead><tr><th>List</th><th>Finished</th><th>Said</th><th>Wild day</th>${Object.keys(R.acts).map(a=>`<th>${{buy5:"Buy, 5 sessions",short5:"Bet against",day1:"Same day",breakout:"Breakout",follow:"Go with it",fade:"Go against it"}[a]}</th>`).join("")}</tr></thead><tbody>${K.filter(k=>V.lists[k].done).map(k=>{const l=V.lists[k];return `<tr><td>${NM[k]}</td><td class="m">${l.done}</td><td class="m">${pct(l.said)}</td><td class="m">${pct(l.hit)}</td>${Object.keys(R.acts).map(a=>`<td class="m">${x(l.acts[a].avg)}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>`:"")+
+  `<div class="scroll"><table><thead><tr><th>Date</th><th>Stock</th><th>List</th><th>Chance</th><th>Biggest day</th><th>Wild day?</th><th>Buy, 5 sessions</th></tr></thead><tbody>${V.picks.slice(0,more?300:10).map(p=>`<tr><td>${day(p[0],SH)}</td><td><b>${esc(p[2])}</b></td><td>${NM[p[1]]||""}</td><td class="m">${pct(p[3])}</td><td class="m">${p[4]==null?"–":p[4].toFixed(1)+"x"}</td><td>${p[5]==="1"?'<span style="color:var(--warm)">Yes</span>':p[5]==="0"?"No":p[5]==="void"?"No data":'<span class="mut">Waiting</span>'}</td><td class="m">${x(p[6])}</td></tr>`).join("")}</tbody></table></div>${V.picks.length>10?`<button class="btn" type="button" id="more">${more?"Show fewer":`Show all ${V.picks.length}`}</button>`:""}`;
+}
+$("#check").onclick=e=>{const k=e.target.closest("[data-k]"),a=e.target.closest("[data-a]");if(k){cl=k.dataset.k;acts()}else if(a){ca=a.dataset.a;acts();if(innerWidth<=900)$("#side").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}else if(e.target.id==="more"){more=!more;live()}};
+addEventListener("hashchange",()=>{if(!D)return;view();scrollTo(0,0);const x=all().find(v=>v.sym===decodeURIComponent(location.hash.slice(1)));if(x){if(x.list!==tab){tab=x.list;list()}open_(x.sym)}});
+fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;start()}).catch(e=>{console.error(e);$("#head").textContent="The lists didn’t load";$("#sub").textContent="Check your connection and reload the page."});
+</script></body></html>

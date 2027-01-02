@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06222a">
+<title>Autopilot</title>
+<meta name="description" content="A list of stocks to watch before the US market opens, buy and sell signals during the day, and programs that trade with paper money.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312404a'/%3E%3Crect x='6' y='10' width='14' height='12' rx='2' fill='%235ee0c5'/%3E%3Crect x='22' y='10' width='4' height='12' rx='1.5' fill='%239dbcbd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06222a;--deep:#041a20;--panel:#0d313a;--line:#24505a;--ink:#eef8f6;--mut:#a9c6c6;--fund:#5ee0c5;--on:#04211f;--hold:#bdb2ff;--warn:#ff9c82;--two:#ffb454}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3,.big{font-family:"Red Hat Display",system-ui,sans-serif}button,input{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--hold);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:4px 24px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px "Red Hat Display",sans-serif;text-decoration:none}.logo svg{width:28px}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 13px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500;font-size:16px}nav a[aria-current]{color:var(--ink);background:var(--panel)}nav a:hover{color:var(--ink);background:var(--panel)}
+.mut{color:var(--mut)}.sm{font-size:15px}
+h1{font-size:clamp(34px,4.6vw,56px);font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 32px;padding-block:clamp(24px,4vw,48px) 24px}.head p{margin-top:10px;max-width:58ch;color:var(--mut)}
+.pick{display:flex;background:var(--deep);border-radius:11px;padding:4px}.pick button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--mut);font-weight:500;cursor:pointer}.pick button:hover{color:var(--ink)}.pick button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.split{display:flex;height:clamp(230px,36vh,350px);overflow:hidden}
+.split div{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.4vw,32px) max(16px,3vw);transition:flex-basis .6s cubic-bezier(.2,.8,.2,1);overflow:hidden;white-space:nowrap}
+#f{background:var(--fund);color:var(--on);padding-left:max(16px,3vw,calc((100vw - 1240px)/2 + 3vw))}#c{flex:1;background:#174a55}
+.split .big{font-size:clamp(52px,12vw,168px);line-height:.85;letter-spacing:-.05em;font-weight:500}#c .big{font-size:clamp(34px,6vw,84px)}
+.split span{white-space:pre-line;font-weight:500;font-size:clamp(16px,1.6vw,20px)}.thin{padding-inline:12px!important}
+.calc{background:var(--deep)}.calc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(26px,3.4vw,44px)}
+.in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.in label{font-size:15px;color:var(--mut);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.in input,#q{width:100%;height:52px;border:1px solid #6d9198;border-radius:10px;background:var(--bg);padding:0 14px;font-size:20px;font-weight:500;color:var(--ink)}
+.do{font:500 clamp(26px,3vw,38px)/1.12 "Red Hat Display",sans-serif;letter-spacing:-.02em}.do+p{margin-top:10px;color:var(--mut);max-width:56ch}
+section{padding-block:clamp(44px,6vw,80px);border-top:1px solid var(--line)}section .lead{color:var(--mut);margin-top:12px;max-width:66ch}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(24px,4vw,64px);margin-top:28px;align-items:start}
+.plot{position:relative}.plot svg{display:block;width:100%;touch-action:pan-y;overflow:visible}.plot text{font:14px "Red Hat Text",sans-serif;fill:var(--mut)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--on);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.45;white-space:nowrap;z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-bottom:12px;align-items:center}.key span{display:flex;align-items:center;gap:8px}.key i{width:18px;height:4px;border-radius:2px;background:var(--fund)}.key .h{background:var(--hold)}.key .d{background:repeating-linear-gradient(90deg,var(--fund) 0 5px,transparent 5px 8px)}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:28px}.acc div{background:var(--bg);padding:4px 20px 8px 0}.acc div+div{padding-left:20px}.acc .big{font-size:clamp(28px,3.8vw,48px);letter-spacing:-.03em;font-weight:500;line-height:1.2}
+.nums{display:grid;gap:18px}.nums b{display:block;font:500 34px/1.1 "Red Hat Display",sans-serif;letter-spacing:-.02em}.nums .a b{color:var(--fund)}.nums .b b{color:var(--hold)}
+.yrs{display:grid;gap:12px;margin-top:16px}.yr{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}.yr p{display:flex;align-items:center;gap:9px;font-size:15px;height:20px}.yr i{height:11px;border-radius:0 3px 3px 0;width:calc(var(--v)*1.35%);background:var(--fund);flex:none}.yr p+p i{background:var(--hold)}
+#q{margin-top:8px;font-size:20px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:none;cursor:pointer;font-weight:500}.chips button:hover{background:var(--panel)}
+.res{background:var(--panel);border-radius:14px;padding:clamp(18px,2.4vw,28px)}.res .t{font:500 clamp(24px,2.6vw,32px)/1.15 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin-block:4px 10px}.res .al{color:var(--warn);margin-bottom:10px}
+.res dl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 16px;margin-top:16px;font-size:16px}.res dt{color:var(--mut)}.res dd{text-align:right;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}.links a{min-height:44px;display:flex;align-items:center;font-weight:500;text-underline-offset:4px}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 128px;gap:4px 28px;padding-block:17px;border-top:1px solid var(--line);align-items:baseline}.idea:first-child{border:0}.idea p{color:var(--mut)}.idea b{text-align:right;white-space:nowrap;font-weight:600}.no{color:var(--warn)}.yes{color:var(--fund)}
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}.lim p{color:var(--mut);margin-top:6px}
+.msg{border:1px solid var(--warn);border-radius:10px;padding:12px 16px;margin-top:16px}
+footer{background:var(--deep);padding-block:32px}footer .links{margin-top:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--fund)}
+/* the live traders */
+.duo.tri{--p:max(0px,(100vw - 1240px)/2);--c:calc((100vw - 2*var(--p))/3);grid-template-columns:calc(var(--p) + var(--c)) var(--c) minmax(0,1fr)}.tri .bot .big{font-size:clamp(44px,6.4vw,76px)}.tri .bot+.bot+.bot{background:var(--hold)}.key .m{background:var(--mut)}.nums .d b{color:var(--hold)}.nums .h b{color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bot{padding:clamp(22px,3vw,40px) max(16px,3vw);display:flex;flex-direction:column;gap:12px;color:var(--on);background:var(--fund)}.bot+.bot{background:var(--two)}
+.bot:first-child{padding-left:max(16px,3vw,calc((100vw - 1240px)/2 + 3vw))}.bot:last-child{padding-right:max(16px,3vw,calc((100vw - 1240px)/2 + 3vw))}
+.bot h3{font-size:clamp(19px,1.8vw,24px)}.bot .big{font-size:clamp(50px,8vw,112px);font-weight:500;letter-spacing:-.05em;line-height:.95}.bot .own{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}.own b{background:var(--on);color:var(--ink);border-radius:7px;padding:5px 11px;font-size:15px;font-weight:500}
+.strip{background:var(--deep)}.strip .w{display:flex;flex-wrap:wrap;gap:6px 32px;padding-block:16px;align-items:center;justify-content:space-between}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:9px}.dot.on{background:var(--fund)}
+.tb{overflow-x:auto;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:16px}th{font-weight:500;color:var(--mut);font-size:15px}th,td{text-align:right;padding:13px 0 13px 18px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}td b{font-weight:600}
+.up{color:var(--fund)}.dn{color:var(--warn)}.key .t{background:var(--two)}.nums .c b{color:var(--two)}
+:is(#t3,#s2) :is(th,td):nth-child(-n+3),#s1 :is(th,td):nth-child(-n+3){text-align:left}.more{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:9px;background:none;cursor:pointer;font-weight:500}.more:hover{background:var(--panel)}
+.clock{text-align:right}.clock .big{font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.sig{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr) auto;gap:14px clamp(20px,3vw,48px);align-items:center;background:var(--fund);color:var(--on);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin-bottom:10px}.sig.late,.sig.hold{background:var(--panel);color:var(--ink)}.sig.sell{background:var(--warn);color:#2a0b03}
+.sig h3{font:500 clamp(24px,2.6vw,34px)/1.1 "Red Hat Display",sans-serif;letter-spacing:-.02em}.sig dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sig dt{font-size:15px}.sig dd{font:500 clamp(20px,2vw,26px)/1.2 "Red Hat Display",sans-serif}
+.go{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:var(--on);color:var(--ink);font-weight:600;cursor:pointer}.late .go,.hold .go{background:none;border:1px solid #6d9198}.sig .act{display:flex;gap:8px;flex-wrap:wrap}
+.sig ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(14px,2vw,28px)}.sig li span{display:block;font-size:15px}.sig li b{display:block;font:500 clamp(22px,2.2vw,30px)/1.2 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+.mean{display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 10px;font-size:15px;color:var(--mut)}.mean span{display:flex;align-items:center;gap:9px}
+.st{display:inline-flex;align-items:center;min-height:32px;border-radius:8px;padding:0 12px;font-weight:600;font-size:15px;white-space:nowrap;border:1px solid #6d9198;color:var(--ink)}.st.ready{background:var(--two);border-color:var(--two);color:#2b1900}.st.buy{background:var(--fund);border-color:var(--fund);color:var(--on)}.st.off{border-color:transparent;color:var(--mut);padding-left:0}
+.stk{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:6px clamp(16px,2.4vw,36px);align-items:center;padding-block:18px;border-top:1px solid var(--line)}.stk h3{font-size:20px}.stk p{line-height:1.4}.stk.dim>*:not(:first-child){opacity:.72}
+.near{font-size:15px;color:var(--mut)}.near i{display:block;position:relative;height:8px;border-radius:4px;background:#1c4650;margin-bottom:7px}.near i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:4px;background:var(--mut)}.near i::after{content:"";position:absolute;right:0;top:-5px;width:3px;height:18px;border-radius:2px;background:var(--fund)}.ready .near i::before{background:var(--two)}
+@media(max-width:860px){.stk{grid-template-columns:minmax(0,1fr) auto}.stk>div:first-child{grid-column:2;grid-row:1}.stk>div:nth-child(2){grid-column:1;grid-row:1}.stk>p,.stk>.near{grid-column:1/-1}}@media(max-width:860px){.stk>p{grid-column:1/-1!important}}@media(max-width:620px){.sig ol{grid-template-columns:minmax(0,1fr)}.sig li{display:flex;justify-content:space-between;align-items:baseline;gap:0 12px;flex-wrap:wrap}.sig li span:last-child:not(:first-child){width:100%}}
+.rec{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.6fr);gap:6px clamp(16px,2.4vw,36px);align-items:start;padding-block:20px;border-top:1px solid var(--line)}.rec h3{font-size:20px}.rec p{line-height:1.45}.rec b{font-weight:600}.sig.fall,.st.fall{background:var(--hold);border-color:var(--hold);color:#1c1440}.st.win{background:var(--fund);border-color:var(--fund);color:var(--on)}.st.lose{background:var(--warn);border-color:var(--warn);color:#2a0b03}
+.acc.four{grid-template-columns:repeat(4,minmax(0,1fr))}.pick.wrap{flex-wrap:wrap;width:fit-content;margin-top:28px}
+@media(max-width:860px){.rec{grid-template-columns:minmax(0,1fr) auto}.rec>div:first-child{grid-column:2;grid-row:1}.rec>div:nth-child(2){grid-column:1;grid-row:1}.rec>div:nth-child(n+3){grid-column:1/-1}.acc.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.acc.four{grid-template-columns:minmax(0,1fr)}.pick.wrap{width:100%}.pick.wrap button{flex:1 1 40%}}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap}.tag.y{background:var(--fund);color:var(--on);border-color:var(--fund)}#n1 td:last-child,#n1 th:last-child,#n2 :is(th,td):nth-child(2){text-align:left}#n1 td:first-child,#n2 td{white-space:normal}#n1 small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+@media(max-width:860px){.sig{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.clock{text-align:left}#n1 :is(th,td),#n2 :is(th,td){padding-left:8px;font-size:14px}#n1 :is(th,td):first-child,#n2 :is(th,td):first-child{padding-left:0}#n1 td{white-space:normal}.tag{white-space:normal}}
+@media(max-width:860px){.calc .w,.two,.lim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.duo,.duo.tri{grid-template-columns:minmax(0,1fr)}.bot,.bot:first-child,.bot:last-child{padding:20px 16px;gap:8px}.wide{display:none}th,td{padding-left:10px;font-size:15px}#t1 td:last-child,#t2 td:last-child{white-space:normal}:is(#s1,#s2,#t3) :is(th,td){padding-left:7px;font-size:14px}:is(#s1,#s2,#t3) :is(th,td):first-child{padding-left:0}nav{margin:0 -16px;padding-inline:10px;width:calc(100% + 32px)}header .w{padding-top:8px}html{scroll-padding-top:112px}.idea{grid-template-columns:minmax(0,1fr) auto}.idea p{grid-column:1/-1;grid-row:2}.in label{font-size:14px}.in input{padding-inline:10px}.acc{grid-template-columns:minmax(0,1fr)}.acc div,.acc div+div{padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.pick{width:100%}.pick button{flex:1}}
+@media(max-width:800px){#n1 .wide{display:none}}@media(max-width:360px){#n1 :is(th,td),#n2 :is(th,td){font-size:13px;padding-left:6px}#n1 td .mut{display:none}#n1 .tag{padding:3px 5px;font-size:13px}#n1 th{white-space:normal}th,td{padding-left:7px;font-size:14px}:is(#t3,#s2) :is(th,td):nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.split div{transition:none}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#now"><svg viewBox="0 0 32 32" aria-hidden="true"><rect y="8" width="21" height="16" rx="3" fill="#5ee0c5"/><rect x="24" y="8" width="8" height="16" rx="3" fill="#a9c6c6"/></svg>Autopilot</a>
+<nav aria-label="Pages"><a href="#now">Today</a><a href="#record">Record</a><a href="#day">Practice robots</a><a href="#today">Calm fund</a><a href="#stock">Check a stock</a><a href="#works">What works</a></nav></div></header>
+<main>
+<div id="now">
+<div class="w head"><div><h1 id="nh">Loading today’s list</h1><p id="np" aria-live="polite"></p></div><div class="clock"><p class="mut sm" id="nc1"></p><p class="big" id="nc2"></p></div></div>
+<div class="w"><p class="msg" id="nold" hidden></p><div id="nown"></div><div id="nsig"></div></div>
+<section style="border:0;padding-top:28px"><div class="w"><h2 id="nl">Stocks to watch</h2><p class="lead" id="nlead"></p><div class="mean" id="nmean"></div><div id="n1"></div></div></section>
+<section id="falls"><div class="w"><h2>Bets on a fall, for practice only</h2><p class="lead" id="nshp"></p><div id="nsh" style="margin-top:20px"></div><div id="nsl" style="margin-top:14px"></div></div></section>
+<section id="mine"><div class="w"><h2>Your money</h2><p class="lead">Type how much you’d put in each trade. The page uses it to show what you could win or lose.</p>
+<div class="in" style="max-width:460px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px"><label for="namt">Money per trade, €<input id="namt" inputmode="decimal" autocomplete="off"></label><label for="nfee">Fee per order, €<input id="nfee" inputmode="decimal" autocomplete="off"></label></div><p id="ncost" style="margin-top:14px;max-width:66ch" aria-live="polite"></p>
+<div id="nmine"></div></div></section>
+<section><div class="w"><h2>How to use it each day</h2><div id="nhow" style="margin-top:22px"></div></div></section>
+<section><div class="w"><h2>Do these alerts make money?</h2><p class="lead" id="nrec"></p><div class="acc" id="nacc"></div><a class="more" href="#record" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:28px">See every trade it advised</a></div></section>
+</div>
+<div id="record" hidden><div class="w head"><div><h1>Every trade it advised</h1><p id="rp"></p></div></div>
+<div class="w"><div class="acc four" id="racc" style="margin-top:0"></div><p class="mut sm" id="rnote" style="margin-top:14px;max-width:80ch"></p>
+<div class="pick wrap" id="rpick" role="group" aria-label="Which trades to show"></div><p class="lead" id="rwhat" style="margin-top:16px;color:var(--mut);max-width:66ch"></p><div id="rlist" style="margin-top:14px"></div><button class="more" id="rmore" type="button" hidden></button></div>
+<section style="margin-top:56px"><div class="w"><h2>What “out in time” means</h2><p class="lead">We look at the price one market day after the sell alert. For bets on a fall, it’s the other way round.</p><div id="rhow" style="margin-top:22px"></div></div></section></div>
+<div id="day">
+<div class="w head"><div><h2>Three stock strategies, trading by themselves</h2><p>Turbo is the risky one: wild stocks, three times its money, trades almost every market day. Each started with €100 of paper money.</p></div></div>
+<div class="duo tri" id="sbots"></div><div class="strip"><div class="w"><p id="shold"></p><p class="mut sm" id="stick"></p></div></div>
+<section style="border:0"><div class="w"><h2>What they own now</h2><div class="tb"><table id="s1"></table></div>
+<h2 style="margin-top:56px">Their latest trades</h2><div class="plot" id="p5" style="margin-top:20px"></div><div class="tb"><table id="s2"></table></div><button class="more" id="smore" type="button" hidden></button></div></section>
+<section><div class="w"><h2>Would they have made money?</h2><p class="lead">The same programs, replayed on real hourly prices since early 2024 with a 0.1% cost per trade. Turbo also pays 7% a year on the money it borrows. It beat holding the S&amp;P 500, with falls three times as deep.</p>
+<div class="two"><div><h3>What €100 would have become</h3><div class="key" style="margin-top:10px"><span><i></i>Turbo MACD</span><span><i class="t"></i>MACD + 200 EMA</span><span><i class="h"></i>Supertrend</span><span><i class="m"></i>Holding the S&amp;P 500</span></div><div class="plot" id="p6"></div></div><div class="nums" id="snums"></div></div>
+<h3 style="margin-top:48px">What Turbo’s risk means over 3 months</h3><p class="mut" style="max-width:66ch;margin-top:6px">We restarted the past test every two weeks and let each start run for 3 months.</p>
+<div class="acc" style="margin-top:20px"><div><p class="mut">Made 50% or more</p><p class="big up">17%</p></div><div><p class="mut">Typical result</p><p class="big">€110</p></div><div><p class="mut">Deepest fall, whole test</p><p class="big dn">−56%</p></div></div>
+<p class="lead">This is not proven. Turbo was the best of 72 versions, so part of the result can be luck. The same rule lost money on calmer stocks, and at a cost of 0.3% per trade the profit disappears.</p></div></section>
+<section><div class="w"><h2>The three rules</h2><div id="rules" style="margin-top:22px"></div></div></section>
+</div>
+<div id="trader" style="border-top:1px solid var(--line)">
+<div class="w head"><div><h2 id="thead">Loading the traders</h2><p>They buy and sell crypto by themselves, day, night and weekends. Each started with €100 of paper money.</p></div></div>
+<div class="duo" id="bots"></div><div class="strip"><div class="w"><p id="hold"></p><p class="mut sm" id="tick" aria-live="off"></p></div></div>
+<section style="border:0"><div class="w"><h2>What each trader does next</h2><p class="lead">These prices decide the next trade. The traders check them every few hours.</p>
+<h3 style="margin-top:28px">Fast trader</h3><p class="mut">Buys a coin when it reaches its highest price in 7 days. Sells it when it drops to its lowest in 3.5 days.</p><div class="tb"><table id="t1"></table></div>
+<h3 style="margin-top:40px">Trend trader</h3><p class="mut">Owns Bitcoin and Ether while each is above its average price of the last 30 days. It decides once a day.</p><div class="tb"><table id="t2"></table></div></div></section>
+<section><div class="w"><h2>Every trade so far</h2><p class="lead" id="tsum"></p><div class="plot" id="p4" style="margin-top:24px"></div><div class="tb"><table id="t3"></table></div><button class="more" id="more" type="button" hidden></button></div></section>
+</div>
+<section id="past"><div class="w"><h2>How they did in the past</h2><p class="lead">The same programs, replayed from 2022 with a 0.15% cost on every trade. Their rules were chosen on earlier years. This is encouraging, but neither program fully passed our exam.</p>
+<div class="two"><div><h3>What €100 would have become since 2022</h3><div class="key" style="margin-top:10px"><span><i></i>Fast trader</span><span><i class="t"></i>Trend trader</span><span><i class="h"></i>Just holding Bitcoin</span></div><div class="plot" id="p3"></div></div><div class="nums" id="tnums"></div></div>
+<div class="tb"><table id="t4"></table></div><p class="lead" id="tnote"></p></div></section>
+<section id="today" style="padding-bottom:0"><div class="w head" style="padding-top:0"><div><h2 id="say">Loading today’s decision</h2><p id="why"></p></div><div class="pick" id="mk" role="group" aria-label="Market"><button data-m="SPY" aria-pressed="true">S&amp;P 500</button><button data-m="QQQ" aria-pressed="false">Nasdaq 100</button></div></div>
+<div class="split" id="split" hidden><div id="f"><span id="fl"></span><strong class="big" id="fp"></strong></div><div id="c"><span id="cl"></span><strong class="big" id="cp"></strong></div></div>
+<div class="calc"><div class="w"><div><h3>Try it with your own numbers</h3><div class="in"><label for="tot">Total money, €<input id="tot" inputmode="decimal" autocomplete="off"></label><label for="has">Of that, in the fund, €<input id="has" inputmode="decimal" autocomplete="off"></label><label for="fee">Fee per trade, €<input id="fee" inputmode="decimal" autocomplete="off"></label></div><p class="sm mut" style="margin-top:10px">These numbers stay in this browser.</p></div>
+<div aria-live="polite"><p class="do" id="do"></p><p id="note"></p></div></div></div>
+</section>
+<section id="calm" style="border:0"><div class="w"><h2>How shaky the market is</h2><p class="lead">When prices swing more than 15% a year, the algorithm moves part of the money to cash. It only acts when the change is 15 points or more, so most days it does nothing.</p>
+<div style="margin-top:26px"><div class="key"><span><i class="h"></i>Yearly swing of the market</span><span><i style="height:12px;opacity:.45"></i>Share kept in the fund</span></div><div class="plot" id="p1"></div></div></div></section>
+<section id="score"><div class="w"><h2>Is the calm fund working?</h2><p class="lead" id="live"></p><div class="acc" id="acc"></div><div class="plot" id="p0" style="margin-top:24px"></div>
+<div class="two" style="margin-top:56px"><div><h3>What €100 would have become since 2005</h3><div class="key" style="margin-top:10px"><span><i></i>Autopilot</span><span><i class="h"></i>Just holding</span><label class="chk" for="fees"><input type="checkbox" id="fees"><i class="d"></i>Autopilot with €1 fees</label></div><div class="plot" id="p2"></div></div><div class="nums" id="nums"></div></div>
+<div class="two"><div><h3>The worst years for just holding</h3><div class="yrs" id="yrs"></div></div><p class="mut">This is what the algorithm is for: smaller falls. The price is less profit in good years. It has not been shown to earn more than holding, and past results don’t promise anything.</p></div></div></section>
+<section id="stock"><div class="w"><h2>Thinking of buying a stock?</h2><p class="lead">See if it’s one of today’s wild ones before you do. This warns you about big swings. It can’t tell you if a price will go up.</p>
+<div class="two"><div><label for="q"><h3>Company or symbol</h3></label><input id="q" placeholder="For example, XRX or BlackBerry" autocomplete="off" spellcheck="false"><div class="chips" id="chips"></div></div><div class="res" id="res" aria-live="polite"></div></div></div></section>
+<section id="works"><div class="w"><h2>What we tested, and what survived</h2><p class="lead">Rules were chosen on old years, then judged on later years they had never seen, with costs included.</p><div id="ideas" style="margin-top:22px"></div></div></section>
+<section id="limits"><div class="w lim"><div><h3>It’s paper money</h3><p>No broker or exchange is connected and nothing is bought. If you copy a decision, you place the trade yourself and the risk is yours.</p></div><div><h3>It can lose</h3><p>The crypto traders fell about 40% at their worst, and the calm S&amp;P 500 version 36%. Only risk money you can afford to lose.</p></div><div><h3>Fees matter on small accounts</h3><p>A €1 fee on a €20 trade is 5%. With one free trade a month and €1 for the rest, the past €100 in the S&amp;P 500 version ended about €140 lower.</p></div></div></section>
+</main>
+<footer><div class="w"><div class="links"><a href="../volatility/">Tremor: stocks that may swing hard</a><a href="/acciones/">Volátiles: cheap stocks each morning (Spanish)</a></div><p class="sm mut" id="when" style="margin-top:8px"></p></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),pct=(x,d=0)=>(100*x).toFixed(d).replace("-","−")+"%",sg=(x,d=0)=>(x>0?"+":"")+pct(x,d);
+const eur=(x,d=2)=>"€"+x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),iso=n=>new Date(n*864e5).toISOString().slice(0,10),day=(s,o)=>new Date(s+"T12:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o}),SH={day:"numeric",month:"short"},LG={weekday:"long",day:"numeric",month:"long"};
+const store={get(k){try{return localStorage.getItem("ap:"+k)}catch{return null}},set(k,v){try{localStorage.setItem("ap:"+k,v)}catch{}}};
+let T=null,PX={},D=null,V=null,B=null,m=store.get("m")==="QQQ"?"QQQ":"SPY",S=[];
+const num=(id,d)=>{const t=$(id).value.trim().replace(/[€\s]/g,"");if(!t)return d;const v=Number(/,\d{1,2}$/.test(t)?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,""));return isFinite(v)&&v>=0?v:NaN};
+function today(){
+  const x=D.markets[m],p=Math.round(100*x.share),name=x.name;
+  document.querySelectorAll("#mk button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  $("#say").textContent=p===100?"Autopilot wants everything in the fund":p===0?"Autopilot wants everything in cash":`Autopilot wants ${p}% in the fund, ${100-p}% in cash`;
+  const c=x.recent,shaky=x.swing>D.target*1.05;
+  $("#why").textContent=`The ${name} has been swinging at a pace of ${pct(x.swing)} a year. ${shaky?"That’s shakier than the 15% limit, so part of the money waits in cash.":"That’s within the 15% limit."} ${x.pending?"The paper account makes this change at the next market close.":"The paper account needs no trade today."}`;
+  $("#split").hidden=false;$("#f").style.flexBasis=p+"%";$("#f").style.flexGrow=0;$("#f").style.flexShrink=0;$("#f").hidden=p===0;$("#c").hidden=p===100;
+  $("#fp").textContent=p+"%";$("#cp").textContent=100-p+"%";$("#c").classList.toggle("thin",p>85);
+  calc();
+}
+function calc(){
+  if(!D)return;
+  const x=D.markets[m],T=num("#tot",100),F=num("#has",0),fee=num("#fee",0),p=Math.round(100*x.share)/100;
+  ["tot","has","fee"].forEach(k=>store.set(k,$("#"+k).value));
+  const bad=isNaN(T)||isNaN(F)||isNaN(fee)||T===0?"Enter amounts as plain numbers, like 80":F>T?"The part in the fund can’t be more than the total":"";
+  const w=bad?100:T;$("#fl").textContent=`${x.name} fund\n${eur(w*p)}`;$("#cl").textContent=`Cash\n${eur(w*(1-p))}`;
+  if(bad){$("#do").textContent=bad;$("#note").textContent="";return}
+  const d=T*p-F,a=Math.abs(d);
+  if(a/T<D.band&&F>0||a<.01){$("#do").textContent="Nothing to do";$("#note").textContent=`You’re ${Math.round(100*a/T)} points away from the target. The rule only trades at 15 points or more.`;return}
+  $("#do").textContent=`${d>0?"Buy":"Sell"} ${eur(a)} of the fund`;
+  $("#note").textContent=`That leaves ${eur(T*p)} in the fund and ${eur(T*(1-p))} in cash.`+(fee?` The ${eur(fee)} fee is ${pct(fee/a,1)} of this trade${fee/a>.01?", which is a lot. Use a free trade if you have one, or wait.":"."}`:"");
+}
+// one line chart: rows=[day,...values], series=[{i,color,dash,area}]
+function chart(box,rows,series,o){
+  const el=$(box),W=Math.max(280,el.clientWidth),H=o.h||300,l=46,r=8,n=rows.length;
+  const all=rows.flatMap(q=>series.map(s=>q[s.i])),hi=o.max||Math.max(...all)*1.05,lo=o.min??0,X=i=>l+(W-l-r)*(n>1?i/(n-1):.5),Y=v=>10+(H-36)*(1-(v-lo)/(hi-lo));
+  let g="";for(const v of o.ticks(lo,hi))g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${o.fmt(v)}</text>`;
+  const k=W<520?3:6;for(let j=0;j<k;j++){const i=Math.round(j*(n-1)/(k-1));g+=`<text x="${X(i)}" y="${H-4}" text-anchor="${j?j===k-1?"end":"middle":"start"}">${day(iso(rows[i][0]),o.date)}</text>`}
+  if(o.mark!=null)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(o.mark)}" y2="${Y(o.mark)}" stroke="var(--ink)" stroke-dasharray="4 5"/>`;
+  for(const s of series){const P=rows.map((q,i)=>X(i).toFixed(1)+","+Y(q[s.i]).toFixed(1));
+    g+=s.area?`<path d="M${X(0)},${Y(lo)}L${P.join("L")}L${X(n-1)},${Y(lo)}Z" fill="${s.color}" opacity=".22"/>`:`<polyline points="${P.join(" ")}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 4"':""}/>`}
+  if(o.mark!=null)g+=`<text x="${l+8}" y="${Y(o.mark)-9}" style="fill:var(--ink);paint-order:stroke;stroke:#143f45;stroke-width:5px;stroke-linejoin:round">${o.markText}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.label)}">${g}<line class="x" y1="10" y2="${H-26}" stroke="var(--ink)" opacity="0"/></svg><div class="tip" hidden></div>`;
+  const v=el.querySelector("svg"),t=el.querySelector(".tip"),x=el.querySelector(".x");
+  v.onpointermove=v.onpointerdown=e=>{const b=v.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-l)/(W-l-r)*(n-1))));x.setAttribute("x1",X(i));x.setAttribute("x2",X(i));x.setAttribute("opacity",.6);t.hidden=false;t.innerHTML=`<b>${o.when?o.when(rows[i][0]):day(iso(rows[i][0]),{...SH,year:"numeric"})}</b><br>`+series.map(s=>`${s.name}: ${o.tip(rows[i][s.i])}`).join("<br>");t.style.left=Math.max(0,Math.min(W-t.offsetWidth,X(i)+(i<n/2?14:-t.offsetWidth-14)))+"px"};
+  v.onpointerleave=()=>{t.hidden=true;x.setAttribute("opacity",0)};
+}
+const steps=(...a)=>(lo,hi)=>{const s=a.find(q=>(hi-lo)/q<=5)||a.at(-1),o=[];for(let v=Math.ceil(lo/s)*s;v<=hi;v+=s)o.push(v);return o};
+const NM={BTC:"Bitcoin",ETH:"Ether",BNB:"BNB",XRP:"XRP",SOL:"Solana"},WN={clock:"Fast trader",trend:"Trend trader",hold:"Just holding Bitcoin"},K=["clock","trend","hold"];
+const usd=x=>"$"+x.toLocaleString("en-US",x>=1000?{maximumFractionDigits:0}:x>=10?{minimumFractionDigits:2,maximumFractionDigits:2}:{minimumFractionDigits:3,maximumFractionDigits:3}),at=t=>new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),col=x=>x>=.00005?"up":x<=-.00005?"dn":"";
+const cur=c=>PX[c]||(T.see.find(q=>q.coin===c)||{}).px||0,val=k=>{const a=T.who[k];return a.cash+Object.entries(a.own).reduce((s,[c,h])=>s+h.q*cur(c),0)};
+function bots(){
+  const now=Date.now()/1000,late=now-T.now>14*3600,d=Math.floor((now-T.start)/86400);
+  $("#thead").textContent=late?"The traders haven’t checked in lately":"Two programs are trading crypto right now";
+  $("#bots").innerHTML=K.slice(0,2).map(k=>{const v=val(k),a=T.who[k],o=Object.keys(a.own);return `<div class="bot"><h3>${WN[k]}</h3><strong class="big">${eur(v)}</strong><p>${sg(v/100-1,2)} since it started, ${a.n} trade${a.n===1?"":"s"}</p><div class="own">${o.length?o.map(c=>`<b>${esc(NM[c]||c)}</b>`).join(""):"<b>All in cash, waiting</b>"}</div></div>`}).join("");
+  const h=val("hold");$("#hold").innerHTML=`<i class="dot" style="background:var(--hold)"></i>Just holding Bitcoin: <b>${eur(h)}</b> (${sg(h/100-1,2)})`;
+  $("#tick").innerHTML=`<i class="dot${PX.t?" on":""}"></i>${PX.t?"Live prices":"Prices from the last check"}. Last checked for trades ${at(T.now)}`;
+  const own=T.who.clock.own,tr=T.who.trend.own;
+  $("#t1").innerHTML=`<thead><tr><th>Coin</th><th>Price now</th><th class="wide">Owned</th><th>Result</th><th>Next move</th></tr></thead><tbody>`+T.see.map(q=>{const p=cur(q.coin),w=own[q.coin],r=w?w.q*p/w.eur-1:0;return `<tr><td><b>${NM[q.coin]}</b></td><td>${usd(p)}</td><td class="wide">${w?eur(w.q*p):"No"}</td><td class="${col(r)}">${w?sg(r,1):"–"}</td><td>${w?"Sells below "+usd(q.sell):"Buys above "+usd(q.buy)}</td></tr>`}).join("")+"</tbody>";
+  $("#t2").innerHTML=`<thead><tr><th>Coin</th><th>Price now</th><th class="wide">Owned</th><th>Result</th><th>Next move</th></tr></thead><tbody>`+T.see.filter(q=>q.avg).map(q=>{const p=cur(q.coin),w=tr[q.coin],r=w?w.q*p/w.eur-1:0;return `<tr><td><b>${NM[q.coin]}</b></td><td>${usd(p)}</td><td class="wide">${w?eur(w.q*p):"No"}</td><td class="${col(r)}">${w?sg(r,1):"–"}</td><td>${w?"Sells below ":"Buys above "}${usd(q.avg)}</td></tr>`}).join("")+"</tbody>";
+  $("#tsum").textContent=`Started ${at(T.start)}. ${d<90?"Give it at least three months before reading anything into the result.":`${d} days so far.`}`;
+}
+let all=false;
+function trades(){
+  const L=T.log.filter(x=>x.who!=="hold");
+  $("#t3").innerHTML=`<thead><tr><th>When</th><th>Trade</th><th class="wide">Trader</th><th>Amount</th><th>Profit</th></tr></thead><tbody>`+L.slice(0,all?400:10).map(x=>`<tr><td>${at(x.t)}</td><td><b>${x.side==="buy"?"Bought":"Sold"} ${esc(NM[x.coin]||x.coin)}</b></td><td class="wide">${WN[x.who]}</td><td>${eur(x.eur)}</td><td class="${x.side==="sell"?col(x.gain/100):""}">${x.side==="sell"?(x.gain>0?"+":x.gain<0?"−":"")+eur(Math.abs(x.gain)):"–"}</td></tr>`).join("")+"</tbody>";
+  $("#more").hidden=L.length<=10;$("#more").textContent=all?"Show fewer":`Show all ${L.length} trades`;$("#more").onclick=()=>{all=!all;trades()};
+}
+function past(){
+  const r=P0.res,c=r.clock,t=r.trend,h=r.hold;
+  $("#tnums").innerHTML=`<div class="a"><b>${eur(c.end,0)}</b>Fast trader, worst fall ${pct(c.drop)}</div><div class="c"><b>${eur(t.end,0)}</b>Trend trader, worst fall ${pct(t.drop)}</div><div class="b"><b>${eur(h.end,0)}</b>Just holding Bitcoin, worst fall ${pct(h.drop)}</div><p class="mut sm">The fast trader made ${c.trades.toLocaleString("en-US")} trades, about ${(c.trades/P0.days*7).toFixed(0)} a week. The trend trader made ${t.trades}, about ${(t.trades/P0.days*7).toFixed(0)} a week.</p>`;
+  $("#t4").innerHTML=`<thead><tr><th>Year</th><th>Fast</th><th>Trend</th><th>Holding</th></tr></thead><tbody>`+c.years.filter(y=>y[0]<2027).map((y,i)=>`<tr><td><b>${y[0]}</b></td>${[y,t.years[i],h.years[i]].map(q=>`<td class="${col(q[1])}">${sg(q[1])}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  const two=c.years.filter(y=>y[0]===2025||y[0]===2026).every(y=>y[1]<0);
+  $("#tnote").textContent=`Expect to be wrong often: only ${pct(c.wins/c.sells)} of the fast trader’s trades made money, and ${pct(t.wins/t.sells)} of the trend trader’s. A few big winners pay for many small losses.${two?" The fast trader also lost money in both 2025 and 2026, so its edge may be fading.":""}`;
+}
+let P0=null,Q=null,QP=null,sall=false;
+const SN={turbo:"Turbo MACD",macd:"MACD + 200 EMA",super:"Supertrend"},SK=Object.keys(SN);
+function stocks(){
+  const px=Q.px,val=k=>{const a=Q.who[k];return a.cash+Object.entries(a.own).reduce((s,[c,h])=>s+h.eur*(1+h.k*((px[c]||h.px)/h.px-1)),0)},last=Q.curve.at(-1);
+  $("#sbots").innerHTML=SK.map(k=>{const a=Q.who[k],v=val(k),n=Object.keys(a.own).length;return `<div class="bot"><h3>${SN[k]}</h3><strong class="big">${eur(v)}</strong><p>${sg(v/100-1,2)} since it started, ${a.n} trade${a.n===1?"":"s"}</p><div class="own"><b>${a.dead?"Wiped out":n?`Holding ${n} stock${n>1?"s":""}`:"All in cash, waiting"}</b></div></div>`}).join("");
+  $("#shold").innerHTML=`<i class="dot"></i>Just holding the S&amp;P 500: <b>${eur(last[4])}</b> (${sg(last[4]/100-1,2)})`;
+  $("#stick").textContent=(Date.now()/1000-Q.now>14*3600?"These traders haven’t checked in lately. ":"")+`Prices up to ${at(Q.last+3600)}. Trades only while the US market is open.`;
+  const own=SK.flatMap(k=>Object.entries(Q.who[k].own).map(([c,h])=>({k,c,h,r:h.k*((px[c]||h.px)/h.px-1)})));
+  $("#s1").innerHTML=own.length?`<thead><tr><th>Stock</th><th>Bet</th><th class="wide">Strategy</th><th>Result</th><th class="wide">Price</th><th>Stop</th><th>Target</th></tr></thead><tbody>`+own.map(o=>`<tr><td><b>${esc(o.c)}</b></td><td>${o.h.k>0?"Up":"Down"}</td><td class="wide">${SN[o.k]}</td><td class="${col(o.r)}">${sg(o.r,1)}</td><td class="wide">${usd(px[o.c]||o.h.px)}</td><td>${usd(o.h.stop)}</td><td>${usd(o.h.goal)}</td></tr>`).join("")+"</tbody>":`<tbody><tr><td style="white-space:normal">Nothing yet. The first trades come when the US market is open and a signal appears.</td></tr></tbody>`;
+  const A={buy:"Bought",short:"Shorted",sell:"Sold",cover:"Closed"};
+  $("#s2").innerHTML=Q.log.length?`<thead><tr><th>When</th><th>Trade</th><th class="wide">Strategy</th><th>Amount</th><th>Profit</th></tr></thead><tbody>`+Q.log.slice(0,sall?400:10).map(x=>`<tr><td>${at(x.t)}</td><td><b>${A[x.act]} ${esc(x.s)}</b></td><td class="wide">${SN[x.who]}</td><td>${eur(x.eur)}</td><td class="${x.gain!=null?col(x.gain/100):""}">${x.gain!=null?(x.gain>0?"+":x.gain<0?"−":"")+eur(Math.abs(x.gain)):"–"}</td></tr>`).join("")+"</tbody>":`<tbody><tr><td>No trades yet.</td></tr></tbody>`;
+  $("#smore").hidden=Q.log.length<=10;$("#smore").textContent=sall?"Show fewer":`Show all ${Q.log.length} trades`;$("#smore").onclick=()=>{sall=!sall;stocks()};
+}
+function scharts(){
+  const F="var(--fund)",G="var(--two)",H="var(--hold)",M="var(--mut)";
+  if(QP){const r=QP.res,row=(c,k,n)=>`<div class="${c}"><b>${eur(r[k].end,0)}</b>${n}, worst fall ${pct(r[k].drop)}${r[k].n?`. ${r[k].n.toLocaleString("en-US")} trades, ${pct(r[k].won/r[k].done)} won`:""}</div>`;
+    $("#snums").innerHTML=row("a","turbo",SN.turbo)+row("c","macd",SN.macd)+row("d","super",SN.super)+row("h","hold","Holding the S&amp;P 500");
+    chart("#p6",QP.curve,[{i:4,color:M,name:"Holding"},{i:3,color:H,name:"Supertrend"},{i:2,color:G,name:"MACD + 200 EMA"},{i:1,color:F,name:"Turbo MACD"}],{h:340,ticks:steps(25,50,100),fmt:v=>"€"+v,tip:v=>eur(v,0),date:{year:"numeric",month:"short"},label:"Value of 100 euros in each stock strategy since 2024"})}
+  if(!Q)return;const C=Q.curve;$("#p5").hidden=C.length<4;if(C.length<4)return;
+  const d=Math.max(1,...C.flatMap(q=>q.slice(1)).map(v=>Math.abs(v-100)))*1.15;
+  chart("#p5",C.map(q=>[q[0]/86400,...q.slice(1)]),[{i:4,color:M,name:"Holding the S&amp;P 500"},{i:3,color:H,name:"Supertrend"},{i:2,color:G,name:"MACD + 200 EMA"},{i:1,color:F,name:"Turbo MACD"}],{h:260,min:100-d,max:100+d,ticks:steps(.5,1,2,5,10,20,50),fmt:v=>"€"+v,tip:v=>eur(v),date:SH,label:"Stock paper accounts since the start"});
+}
+$("#rules").innerHTML=[["Turbo MACD","The same rule as MACD + 200 EMA, only on the 40 wildest stocks. It puts in up to three times its money, so wins and losses are three times as big."],["MACD + 200 EMA","Buys when the MACD line crosses above its signal line, below 0, with the price above the 200 EMA. Shorts on the exact opposite."],["Supertrend","Buys when the Supertrend line flips to rising. It doesn’t short."],["All three","The stop goes at the lowest price of the last 10 hours, or the highest for a short. The target is three times that distance. Each holds at most five stocks at a time."]].map(q=>`<div class="idea" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("");
+function tcharts(){
+  const F="var(--fund)",G="var(--two)",H="var(--hold)";
+  if(P0)chart("#p3",P0.curve,[{i:3,color:H,name:"Holding"},{i:2,color:G,name:"Trend"},{i:1,color:F,name:"Fast"}],{h:340,ticks:steps(50,100,200),fmt:v=>"€"+v,tip:v=>eur(v,0),date:{year:"numeric",month:"short"},label:"Value of 100 euros since 2022"});
+  if(!T)return;const R=T.curve.map(q=>[q[0]/86400,...q.slice(1)]);$("#p4").hidden=R.length<4;if(R.length<4)return;
+  const d=Math.max(1,...R.flatMap(q=>q.slice(1)).map(v=>Math.abs(v-100)))*1.15;
+  chart("#p4",R,[{i:3,color:H,name:"Holding Bitcoin"},{i:2,color:G,name:"Trend trader"},{i:1,color:F,name:"Fast trader"}],{h:260,min:100-d,max:100+d,ticks:steps(.5,1,2,5,10,20,50),fmt:v=>"€"+v,tip:v=>eur(v),date:SH,when:v=>at(v*86400),label:"Paper accounts since the start"});
+}
+async function live(){
+  if(!T||document.hidden)return;
+  try{const r=await fetch("https://data-api.binance.vision/api/v3/ticker/price?symbols="+encodeURIComponent(JSON.stringify(T.see.map(q=>q.coin+"USDT"))));if(!r.ok)throw 0;const j=await r.json();for(const q of j){const v=+q.price;if(v>0)PX[q.symbol.slice(0,-4)]=v}PX.t=1}catch{PX.t=0}
+  bots();
+}
+function charts(){
+  if(!D)return;const x=D.markets[m],F="var(--fund)",H="var(--hold)";
+  chart("#p1",x.recent,[{i:2,color:F,area:1,name:"In the fund"},{i:1,color:H,name:"Swing"}],{h:280,max:1,ticks:()=>[0,.25,.5,.75,1],fmt:v=>pct(v),tip:v=>pct(v),date:{month:"short",year:"2-digit"},mark:.15,markText:"15% limit",label:"Market swing and share kept in the fund over the last year"});
+  const f=$("#fees").checked;
+  chart("#p2",x.replay,[{i:3,color:H,name:"Just holding"},{i:1,color:F,name:"Autopilot"},...(f?[{i:2,color:F,dash:1,name:"With fees"}]:[])],{h:340,ticks:steps(100,200,500,1000),fmt:v=>"€"+v,tip:v=>eur(v,0),date:{year:"numeric"},label:"Value of 100 euros since 2005"});
+  const C=Object.values(D.paper).map(a=>a.curve),n=C[0].length;$("#p0").hidden=n<2;
+  if(n>1){const R=C[0].map((q,i)=>[q[0],C[0][i][1],C[1][i][1],C[2][i][1]]),A=R.flatMap(q=>q.slice(1)),d=Math.max(1,...A.map(v=>Math.abs(v-100)))*1.15;
+    chart("#p0",R,[{i:1,color:F,name:"S&amp;P 500 rule"},{i:2,color:F,dash:1,name:"Nasdaq rule"},{i:3,color:H,name:"Just holding"}],{h:240,min:100-d,max:100+d,ticks:steps(.5,1,2,5,10,20,50),fmt:v=>"€"+v,tip:v=>eur(v),date:SH,label:"Paper accounts since the start"})}
+}
+function score(){
+  const x=D.markets[m],P=Object.entries(D.paper),n=P[0][1].curve.length;
+  $("#live").textContent=`Three paper accounts started with €100 each on ${day(iso(D.start),{day:"numeric",month:"long",year:"numeric"})}. ${n<2?"The first result comes after the next market close.":`${n-1} market day${n>2?"s":""} so far. ${n<64?"Give it at least three months before reading anything into it.":""}`}`;
+  $("#acc").innerHTML=P.map(([k,a],i)=>{const v=a.curve.at(-1)[1];return `<div><p class="key" style="margin:0"><span><i class="${["","d","h"][i]}"></i>${["Autopilot, S&amp;P 500","Autopilot, Nasdaq 100","Just holding the S&amp;P 500"][i]}</span></p><p class="big">${eur(v)}</p></div>`}).join("");
+  $("#nums").innerHTML=`<div class="a"><b>${eur(x.end.rule,0)}</b>Autopilot, worst fall ${pct(x.fall.rule)}</div><div class="b"><b>${eur(x.end.hold,0)}</b>Just holding, worst fall ${pct(x.fall.hold)}</div><div><b>${eur(x.end.fees,0)}</b>Autopilot paying €1 for each trade after the first of the month</div><p class="mut sm">${x.name}, dividends included. ${x.trades} trades in 22 years.${m==="QQQ"?" We only know now that the Nasdaq did so well, so expect less from it.":""}</p>`;
+  $("#yrs").innerHTML=x.years.filter(y=>y[2]<0).sort((a,b)=>a[2]-b[2]).slice(0,4).map(y=>`<div class="yr"><b>${y[0]}</b><div>${[1,2].map(i=>`<p><i style="--v:${Math.abs(100*y[i])}"></i>${sg(y[i])} ${i===1?"Autopilot":"holding"}</p>`).join("")}</div></div>`).join("");
+}
+
+// today: the list, the signals and the user's own trades (kept in this browser)
+let N=null,NP=null;const HOME=location.hostname==="localhost";
+let MY=[];try{MY=JSON.parse(store.get("my")||"[]")}catch{}
+const RW={macd:"MACD + 200 EMA",super:"Supertrend"},hm=t=>new Date(t*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),wd=t=>new Date(t*1000).toLocaleDateString("en-GB",{weekday:"long"}),id=q=>q.s+":"+q.t+(q.k===-1?"-":""),OWN=()=>MY.filter(x=>x.k!==-1),usd2=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const keep=()=>{store.set("my",JSON.stringify(MY));if(HOME)fetch("/mine",{method:"POST",body:JSON.stringify(MY.filter(x=>!x.out).map(id))}).catch(()=>{})};
+const skip=q=>{const p=N.px[q.s]||q.now,r=q.px-q.stop;return p>q.px+.25*r?"The price already went up too much.":p<q.px-.6*r?"The price is already falling.":""};
+function helper(){
+  if(!N)return;
+  const now=Date.now()/1000,open=now>=N.open&&now<N.close,age=now-N.now,nm=s=>esc(N.names[s]||s),due=s=>N.due[s]?`<p class="sm">Careful: company news expected around ${day(N.due[s],SH)}</p>`:"";
+  const stale=open&&age>1200,fresh=N.signals.filter(q=>q.state==="open"&&q.t>=N.open-60&&now-q.t<3600&&!MY.some(x=>id(x)===id(q))),sells=OWN().filter(x=>!x.out&&(N.signals.find(q=>id(q)===id(x))||{}).state!=="open"&&N.signals.some(q=>id(q)===id(x)));
+  const ready=N.list.filter(x=>x.ready).length,near=N.list.length-ready,past=now>=N.close;
+  const nx=[...Array(7)].map((_,i)=>N.open+3600*(i+1)).find(t=>t>now&&t<N.close),when=(new Date(N.open*1000).toDateString()===new Date().toDateString()?"today":wd(N.open))+" at "+hm(N.open),amt=num("#namt",20)||20,fee=num("#nfee",0)||0,dear=NP&&2*fee/amt>NP.avg+.001;
+  const buys=fresh.filter(q=>!skip(q)),only=(a,f)=>a.length===1?N.names[a[0].s]:a.length+" "+f;
+  $("#nh").textContent=past?"Done for today":stale?"Wait, these prices are old":sells.length?`Sell ${only(sells,"stocks")} now`:buys.length&&open?`Buy ${only(buys,"stocks")} now`:open?"Nothing to do right now":"Nothing to buy yet";
+  $("#np").textContent=past?"The market has closed. The next list appears here soon.":stale?"Don’t act on them until they update.":sells.length?"Sell in your broker’s app first, then press “I sold it”.":buys.length&&open?"If you want to follow it, buy in your broker’s app, then press “I bought it”."+(dear?` With ${eur(amt,0)} a trade, fees cost more than the average gain, so practise without buying first.`:""):open?(nx?`Stocks are checked once an hour. The next check is at ${hm(nx)}.`:"There are no more checks today."):`The US market opens ${when}. ${ready?`${ready} stock${ready>1?"s":""} can be bought then. `:""}The first check for new buys is at ${hm(N.open+3600)}.`;
+  $("#nc1").textContent=past?"Market closed at":open?"Market closes at":"Market opens "+(when.startsWith("today")?"today":wd(N.open));$("#nc2").textContent=hm(open||past?N.close:N.open);
+  const o=$("#nold");o.hidden=HOME?!stale:!open;o.textContent=HOME?`Last prices from ${at(N.now)}. Check that the Trading Helper window is still open.`:`Prices from ${at(N.now)}. This online copy updates only every few hours. For live alerts, open Trading Helper on your Mac.`;
+  $("#nsig").innerHTML=stale||!open?"":fresh.map(q=>{const p=N.px[q.s]||q.now,late=skip(q);
+    return `<div class="sig${late?" late":""}"><div><h3>${late?"Skip":"Buy"} ${nm(q.s)}${late?"":" now"}</h3><p>${esc(q.s)} costs ${usd2(p)}. ${late||`Alert from ${hm(q.t)}.`}</p>${due(q.s)}</div>${late?"<div></div>":`<ol><li><span>1. Buy at about</span><b>${usd2(q.px)}</b><span>with ${eur(amt)}</span></li><li><span>2. Sell if it drops to</span><b>${usd2(q.stop)}</b><span>you lose about ${eur(amt*(1-q.stop/q.px)+2*fee)}${fee?" after fees":""}</span></li><li><span>3. Or sell if it rises to</span><b>${usd2(q.goal)}</b><span>${amt*(q.goal/q.px-1)>2*fee?"you win about "+eur(amt*(q.goal/q.px-1)-2*fee)+(fee?" after fees":""):"fees eat the whole win"}</span></li></ol>`}<div class="act">${late?"":`<button class="go" type="button" data-buy="${esc(id(q))}">I bought it</button>`}</div></div>`}).join("");
+  const rows=N.list.map(x=>{const p=N.px[x.s]||x.c,g=N.signals.find(q=>q.s===x.s&&q.t>=N.open-60),d=x.trig?x.trig/p-1:null,chk=hm(open?nx||N.close:N.open+3600);
+    const mineOpen=OWN().some(m=>!m.out&&m.s===x.s);
+    if(mineOpen)return{x,p,o:9,k:"off",t:"You own it",m:"See the top of this page."};
+    if(g&&open&&g.state==="open"&&now-g.t<3600&&!skip(g))return{x,p,o:0,k:"buy",t:"Buy now",m:"See the steps at the top of this page."};
+    if(g)return{x,p,o:8,k:"off",t:"Too late",m:`The moment to buy was ${hm(g.t)}. Skip it.`};
+    if(x.ready)return now<N.open?{x,p,o:1,k:"ready",t:"Get ready",m:`Can be bought when the market opens, ${when}.`}:{x,p,o:8,k:"off",t:"Skip",m:"Its selling price was too close or too far away."};
+    if(d==null||open&&!nx)return{x,p,o:8,k:"off",t:"Not today",m:"It moved away from a buy."};
+    return d<=0?{x,p,o:2,k:"ready",t:"Get ready",v:100,n:"Above the buy price",m:`Becomes a buy if it’s still above ${usd2(x.trig)} at ${chk}.`}:{x,p,o:3+d,k:"",t:"Wait",v:Math.max(4,100-d*2500),n:`Needs to rise ${pct(d,1)}`,m:`Becomes a buy if it’s above ${usd2(x.trig)} at ${chk}.`}}).sort((a,b)=>a.o-b.o);
+  $("#nl").textContent=open||past?"Stocks to watch today":`Stocks to watch ${when.startsWith("today")?"today":"on "+wd(N.open)}`;
+  $("#nlead").textContent=rows.length?"You don’t have to do anything with these yet. They’re the ones closest to becoming a buy.":"No stock is close to a buy. New ones can still appear during the day.";
+  $("#nmean").innerHTML=rows.length?[["","Wait","not a buy yet, leave it"],["ready","Get ready","could be a buy at the next check"],["buy","Buy now","the steps appear at the top"]].map(q=>`<span><b class="st ${q[0]}">${q[1]}</b>${q[2]}</span>`).join(""):"";
+  const late=rows.filter(r=>r.t==="Too late"),rest=late.length>1?rows.filter(r=>r.t!=="Too late"):rows;
+  $("#n1").innerHTML=rest.map(r=>`<div class="stk ${r.k==="off"?"dim":r.k}"><div><span class="st ${r.k}">${r.t}</span></div><div><h3>${nm(r.x.s)}</h3><p class="mut sm">${esc(r.x.s)}, ${usd2(r.p)} now</p></div><p>${r.m}${N.due[r.x.s]?`<span class="no sm" style="display:block">Careful: company news expected around ${day(N.due[r.x.s],SH)}</span>`:""}</p>${r.v?`<div class="near"><i style="--v:${r.v}%"></i>${r.n}</div>`:"<div></div>"}</div>`).join("")+(late.length>1?`<div class="stk dim"><div><span class="st off">Too late</span></div><p style="grid-column:2/-1">${late.map(r=>`${nm(r.x.s)} (${r.m.match(/\d\d:\d\d/)[0]})`).join(", ")}. Their moment to buy has passed, so skip them.</p></div>`:"");
+  mine();shorts();
+  const L=N.signals,S=L.filter(q=>q.state!=="open"),won=S.filter(q=>q.r>.001).length,av=S.reduce((a,q)=>a+q.r-.001,0)/(S.length||1),E={open:"Still going",stop:"Dropped, sold",target:"Rose, sold",time:"Sold after 6 days"};
+  $("#nacc").innerHTML=NP?`<div><p class="mut">Alerts that won</p><p class="big">${pct(NP.won)}</p></div><div><p class="mut">Average result per trade</p><p class="big ${col(NP.avg)}">${sg(NP.avg,2)}</p></div><div><p class="mut">Last 45 days</p><p class="big ${col(av)}">${sg(av,2)}</p></div>`:"";
+  if(NP)$("#nrec").textContent=`A little, before your broker’s fees. In the test since March 2024 there were ${NP.n.toLocaleString("en-US")} buy alerts, about ${NP.perday} a day. Winners made ${pct(NP.win,1)} on average and losers lost ${pct(-NP.loss,1)}. The gain shrank from ${pct(NP.halves[0],2)} per trade in the first half to ${pct(NP.halves[1],2)} in the second, so it may be fading. About 1 in ${Math.round(1/NP.list)} stocks on the list becomes a buy that day.`;
+}
+// practice only: bets on a fall (the mirror image of the user's rule); never mixed with the buys
+function shorts(){
+  if(!N)return;
+  const now=Date.now()/1000,open=now>=N.open&&now<N.close,stale=open&&now-N.now>1200,nm=s=>esc(N.names[s]||s),amt=num("#namt",20)||20,fee=num("#nfee",0)||0,my=MY.filter(x=>x.k===-1&&!x.out),z=NP&&NP.short;
+  const nx=[...Array(7)].map((_,i)=>N.open+3600*(i+1)).find(t=>t>now&&t<N.close),chk=hm(open?nx||N.close:N.open+3600),L=N.shorts||[];
+  const miss=q=>{const p=N.px[q.s]||q.now,r=q.stop-q.px;return p<q.px-.25*r||p>q.px+.6*r},fresh=stale||!open?[]:N.falls.filter(q=>q.state==="open"&&q.t>=N.open-60&&now-q.t<3600&&!miss(q)&&!MY.some(x=>id(x)===id(q)));
+  $("#nshp").textContent=`Stocks that look ready to drop show up here. Use them to learn, not with real money.${z?` In the past test, ${z.n.toLocaleString("en-US")} of these bets ${Math.abs(z.avg)<.0005?"made almost nothing":z.avg<0?"lost a little":"made a little"}: ${sg(z.avg,2)} each on average, before your broker’s fees.`:""}`;
+  const step=(a,b,c)=>`<li><span>${a}</span><b>${b}</b><span>${c}</span></li>`,cost=v=>v>0?"you’d win about "+eur(v):"fees eat the whole win";
+  $("#nsh").innerHTML=my.map(x=>{const q=N.falls.find(q=>id(q)===id(x)),s=q?q.state:"time",p=N.px[x.s]||x.px,r=x.eur*(1-p/x.px)-2*(x.fee||0);
+    return `<div class="sig ${s==="open"?"hold":"fall"}"><div><h3>${s==="open"?"Practising: "+nm(x.s)+" falls":"Close your "+nm(x.s)+" practice"}</h3><p>${{open:"Nothing to do yet.",stop:"It rose to the losing price.",target:"It dropped to the winning price.",time:"Six market days have passed."}[s]} It costs ${usd2(p)}.</p></div><ol>${step(r<0?"You’d be losing":"You’d be winning",eur(Math.abs(r)),"after fees")+step("Lost if it rises to",usd2(x.stop),"")+step("Won if it drops to",usd2(x.goal),"")}</ol><div class="act"><button class="go" type="button" data-sold="${esc(id(x))}">Close it</button><button class="go" type="button" data-del="${esc(id(x))}">Remove</button></div></div>`}).join("")
+  +fresh.map(q=>`<div class="sig fall"><div><h3>${nm(q.s)} may fall</h3><p>Practice only. ${esc(q.s)} costs ${usd2(N.px[q.s]||q.now)}. Alert from ${hm(q.t)}.</p></div><ol>${step("1. Starts at about",usd2(q.px),"with "+eur(amt))+step("2. Lost if it rises to",usd2(q.stop),"you’d lose about "+eur(amt*(q.stop/q.px-1)+2*fee))+step("3. Won if it drops to",usd2(q.goal),cost(amt*(1-q.goal/q.px)-2*fee))}</ol><div class="act"><button class="go" type="button" data-buy="${esc(id(q))}">Practise this</button></div></div>`).join("");
+  const rows=L.map(x=>{const p=N.px[x.s]||x.c,g=N.falls.find(q=>q.s===x.s&&q.t>=N.open-60),d=x.trig?1-x.trig/p:null;
+    if(MY.some(m=>m.k===-1&&!m.out&&m.s===x.s))return{x,p,o:9,k:"off",t:"Practising",m:"See above."};
+    if(g&&fresh.includes(g))return{x,p,o:0,k:"fall",t:"Alert now",m:"See the steps above."};
+    if(g)return{x,p,o:8,k:"off",t:"Too late",m:`The alert was at ${hm(g.t)}.`};
+    if(x.ready)return now<N.open?{x,p,o:1,k:"ready",t:"Get ready",m:`The alert comes when the market opens, at ${hm(N.open)}.`}:{x,p,o:8,k:"off",t:"Skip",m:"Its losing price was too close or too far away."};
+    if(d==null||open&&!nx)return{x,p,o:8,k:"off",t:"Not today",m:"It moved away from an alert."};
+    return d<=0?{x,p,o:2,k:"ready",t:"Get ready",v:100,n:"Below the alert price",m:`Alert if it’s still below ${usd2(x.trig)} at ${chk}.`}:{x,p,o:3+d,k:"",t:"Wait",v:Math.max(4,100-d*2500),n:`Needs to fall ${pct(d,1)}`,m:`Alert if it’s below ${usd2(x.trig)} at ${chk}.`}}).sort((a,b)=>a.o-b.o);
+  $("#nsl").innerHTML=rows.length?rows.map(r=>`<div class="stk ${r.k==="off"?"dim":r.k}"><div><span class="st ${r.k}">${r.t}</span></div><div><h3>${nm(r.x.s)}</h3><p class="mut sm">${esc(r.x.s)}, ${usd2(r.p)} now</p></div><p>${r.m}</p>${r.v?`<div class="near"><i style="--v:${r.v}%"></i>${r.n}</div>`:"<div></div>"}</div>`).join(""):'<p class="mut">No stock is close to one of these alerts right now.</p>';
+}
+function mine(){
+  const amt=num("#namt",20),fee=num("#nfee",0),ok=amt>0&&fee>=0,c=2*fee/amt,g=NP?NP.avg+.001:.0033;
+  $("#ncost").innerHTML=!ok?"Enter amounts as plain numbers, like 20":fee===0?"With no order fee, only the small gap between buying and selling prices costs you money. Check that your broker adds no currency fee.":`Buying and selling costs ${eur(2*fee)}, which is <b class="${c>g?"no":"yes"}">${pct(c,1)} of each trade</b>. The average past alert gained ${pct(g,2)} before costs${c>g?`, so at this size you should expect to lose. You’d need trades of about ${eur(Math.ceil(2*fee/g/10)*10,0)}, or a broker with no order fee. Practise without real money first.`:"."}`;
+  if(!N)return;
+  const live=OWN().filter(x=>!x.out),done=OWN().filter(x=>x.out),res=x=>x.eur*((x.out||N.px[x.s]||x.px)/x.px-1)-2*(x.fee||0),m=v=>(v<0?"−":"+")+eur(Math.abs(v));
+  const tot=done.reduce((a,x)=>a+res(x),0);
+  $("#nown").innerHTML=live.map(x=>{const q=N.signals.find(q=>id(q)===id(x)),s=q?q.state:"time",p=N.px[x.s]||x.px,r=res(x);
+    return `<div class="sig ${s==="open"?"hold":"sell"}"><div><h3>${s==="open"?"Keep":"Sell"} ${esc(N.names[x.s]||x.s)}${s==="open"?"":" now"}</h3><p>${{open:"Nothing to do yet.",stop:"It dropped to your selling price.",target:"It rose to your selling price.",time:"You’ve held it for six market days."}[s]} It costs ${usd2(p)}.</p></div><ol><li><span>${r<0?"You’re losing":"You’re winning"}</span><b>${eur(Math.abs(r))}</b><span>after fees</span></li><li><span>Sell if it drops to</span><b>${usd2(x.stop)}</b></li><li><span>Or if it rises to</span><b>${usd2(x.goal)}</b></li></ol><div class="act"><button class="go" type="button" data-sold="${esc(id(x))}">I sold it</button><button class="go" type="button" data-del="${esc(id(x))}">Remove</button></div></div>`}).join("");
+  $("#nmine").innerHTML=`<p class="mut" style="margin-top:20px">${live.length?`${live.length} open, at the top of this page.`:"No open trades."}</p>`+(done.length?`<p style="margin-top:20px">${done.length} finished trade${done.length>1?"s":""}: <b class="${tot<0?"no":"yes"}">${m(tot)}</b> after fees.</p>`:"");
+}
+$("#now").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!N)return;const d=b.dataset;
+  if(d.buy){const q=[...N.signals,...N.falls].find(q=>id(q)===d.buy),a=num("#namt",20),f=num("#nfee",0);if(q)MY.push({s:q.s,t:q.t,px:N.px[q.s]||q.px,stop:q.stop,goal:q.goal,eur:a>0?a:20,fee:f>=0?f:0,...(q.k===-1?{k:-1}:{})})}
+  else if(d.sold){const x=MY.find(x=>id(x)===d.sold&&!x.out);if(x)x.out=N.px[x.s]||x.px}
+  else if(d.del)MY=MY.filter(x=>id(x)!==d.del||x.out);else return;
+  keep();helper();record()});
+$("#nhow").innerHTML=[["1. Open the list","Look at it before the market opens. Nothing to buy yet: you’re just seeing which stocks are close."],["2. Wait for an alert","Keep Trading Helper open on your Mac. It checks every hour and notifies you when a stock becomes a buy."],["3. Buy it yourself","Buy in your broker’s app, then press “I bought it” here. To practise, press it without buying."],["4. Wait to sell","You get another alert when it drops too far, rises enough or six market days pass. Then you sell."]].map(q=>`<div class="idea" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("");
+$("#namt").value=store.get("namt")??"20";$("#nfee").value=store.get("nfee")??"1";["namt","nfee"].forEach(k=>$("#"+k).oninput=()=>{store.set(k,$("#"+k).value);helper();record()});
+// the record: every alert as it was given (alerts.json), when this Mac showed it (told.json) and the trades the user took
+const FIRST=1799073000;let RL=null,TD={},rf="all",rn=15;
+const EX={yes:["Yes, out in time",1],fair:["Yes, it made little difference",1],early:["No, it sold too early",0],late:["No, it sold too late",0]};
+function record(){
+  if(!RL)return;
+  const amt=num("#namt",20)||20,fee=num("#nfee",0)||0,nm=s=>esc(N&&N.names[s]||s),took=x=>MY.find(m=>id(m)===id(x)),res=x=>(x.k||1)*((x.out||x.now||x.px)/x.px-1),won=x=>res(x)>.001,mo=v=>(v<0?"−":"+")+eur(Math.abs(v));
+  const buys=RL.filter(x=>x.k!==-1),real=buys.filter(x=>x.t>=FIRST),old=buys.filter(x=>x.t<FIRST),falls=RL.filter(x=>x.k===-1),tab={all:["All",real],won:["Worked",real.filter(x=>x.out&&won(x))],lost:["Didn’t work",real.filter(x=>x.out&&!won(x))],open:["Still going",real.filter(x=>!x.out)],mine:["Ones I bought",buys.filter(took)],falls:["Bets on a fall",falls],old:["Before 4 January",old]};
+  const S=rf==="old"?old:rf==="falls"?falls:rf==="mine"?tab.mine[1]:real,D=S.filter(x=>x.out),W=D.filter(won),J=D.filter(x=>x.v),G=J.filter(x=>EX[x.v][1]),tot=D.reduce((a,x)=>a+amt*res(x)-2*fee,0);
+  $("#rp").textContent=real.length?`${real.length} buy alert${real.length>1?"s":""} since 4 January 2027. Each one is saved with its buying and selling prices, and they never change afterwards.`:"The record starts on Monday 4 January, when the market opens. Every buy alert is saved here with its buying and selling prices, and they never change afterwards.";
+  $("#racc").innerHTML=[["Worked",D.length?`${W.length} of ${D.length}`:"–",""],["Average result",D.length?sg(D.reduce((a,x)=>a+res(x),0)/D.length,2):"–",D.length?col(D.reduce((a,x)=>a+res(x),0)/D.length):""],["Out in time",J.length?`${G.length} of ${J.length}`:"–",""],[`With ${eur(amt,0)} in each, after fees`,D.length?mo(tot):"–",D.length?col(tot/100):""]].map(q=>`<div><p class="mut">${q[0]}</p><p class="big ${q[2]}">${q[1]}</p></div>`).join("");
+  $("#rnote").textContent=`${rf==="falls"?"“Worked” means the price dropped. These are practice bets and never count with the buys.":"“Worked” means it was sold for more than it was bought for."} The last box uses the money and the ${eur(fee)} fee per order from the Today tab${rf==="old"?", and counts the weeks before 4 January":rf==="mine"?", and counts only the alerts you bought":""}. Sell times show when that market hour began.`;
+  $("#rpick").innerHTML=Object.entries(tab).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${k===rf}">${v[0]} (${v[1].length})</button>`).join("");
+  const L=[...tab[rf][1]].sort((a,b)=>b.t-a.t);
+  $("#rwhat").textContent=rf==="old"?"What it would have told you in the weeks before the record started. You never got these alerts.":L.length?"":{all:"No alerts yet. The first ones can come on Monday.",won:"None yet.",lost:"None yet.",open:"Nothing is open right now.",falls:"None yet. The first ones can come on Monday. They’re for practice only.",mine:"None yet. Press “I bought it” on a buy alert and it’s marked here too."}[rf];
+  $("#rwhat").hidden=!$("#rwhat").textContent;
+  const WHY={stop:"It dropped to the selling price",target:"It rose to the selling price",time:"Six market days had passed"},WHF={...WHY,stop:"It rose to the losing price",target:"It dropped to the winning price"};
+  $("#rlist").innerHTML=L.slice(0,rn).map(x=>{const r=res(x),o=!x.out,t=TD[id(x)]||{},m=took(x),F=x.k===-1,gap=x.why==="stop"&&(F?x.out>x.stop*1.002:x.out<x.stop*.998),mv=x.after?x.after/x.out-1:0,mvt=`${mv<0?"fell":"rose"} ${pct(Math.abs(mv),1)}`;
+    const exit=o?F?`Still open. Lost at ${usd2(x.stop)}, won at ${usd2(x.goal)}.`:`Not sold yet. Sells at ${usd2(x.stop)} or ${usd2(x.goal)}.`:!x.v?`<b>Too soon to tell</b><br>We check it one market day after ${F?"it ended":"the sell alert"}.`:`<b class="${EX[x.v][1]?"yes":"no"}">${F?EX[x.v][0].replace("sold","closed"):EX[x.v][0]}</b><br>${x.v==="late"?`It had been ${F?"down":"up"} ${pct(Math.abs(x.peak/x.px-1),1)} before it ${F?"rose again":"dropped"}.`:x.v==="fair"?`It only ${mvt} over the next day.`:`It ${mvt} over the next day.`}`;
+    const mac=x.t>=FIRST&&HOME?`<p class="mut sm">${t.b?`Your Mac ${F?"showed the alert":"told you to buy"} at ${at(t.b[0])}, at ${usd2(t.b[1])}.${!o&&t.s?` ${F?"It ended":m?"It told you to sell":"The sell alert came"} at ${at(t.s[0])}, at ${usd2(t.s[1])}.`:""}`:"Your Mac didn’t show this one. Trading Helper wasn’t running."}</p>`:"";
+    return `<div class="rec"><div><span class="st ${o?"":won(x)?"win":"lose"}">${o?"Still going":won(x)?"Worked":"Didn’t work"}</span></div><div><h3>${nm(x.s)}</h3><p class="mut sm">${esc(x.s)}${m?F?", you practised it":", you bought it":""}</p><p><b class="${col(r)}">${sg(r,1)}</b>${o?" so far":""}</p></div><div><p>${F?"Bet it falls from":"Buy at"} ${usd2(x.px)}, ${at(x.t)}</p><p>${o?`Now ${usd2(x.now||x.px)}`:`${F?"Ended at":"Sell at"} ${usd2(x.out)}, ${at(x.end)}`}</p><p class="mut sm">${o?"":(F?WHF:WHY)[x.why]+(gap?`, but it opened ${F?"above":"below"} it,`+" so the loss was bigger than planned":"")+"."}</p>${mac}${m&&m.out?`<p class="sm">You ${F?"closed it":"sold"} at ${usd2(m.out)}: ${mo(m.eur*(F?-1:1)*(m.out/m.px-1)-2*(m.fee||0))} after fees.</p>`:""}</div><div><p class="mut sm">${o?F?"Ends":"Selling":"Out in time?"}</p><p>${exit}</p></div></div>`}).join("");
+  $("#rmore").hidden=L.length<=rn;$("#rmore").textContent=`Show more (${L.length-rn} left)`;
+}
+$("#rpick").onclick=e=>{const b=e.target.closest("[data-r]");if(b){rf=b.dataset.r;rn=15;record()}};$("#rmore").onclick=()=>{rn+=30;record()};
+$("#rhow").innerHTML=[["Yes, out in time","The price kept falling after the sell alert, so selling saved you money."],["Yes, little difference","The price stayed within 0.5% of where it was sold."],["No, too early","The price went back up after the sell alert. You’d have done better by waiting a day."],["No, too late","It had already made at least half of the win it was aiming for, then dropped, and the sell alert came after the gain was gone."]].map(q=>`<div class="idea" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("");
+const LIST={quiet:"calm now, but a big move is likely soon",moving:"already moving wildly",otc:"a pink sheet, traded outside the main exchanges",out:"left out of the lists because of its news"};
+function find(t){t=t.trim().toUpperCase();if(!t)return null;return S.find(s=>s.sym===t)||S.find(s=>s.sym.startsWith(t)&&t.length>1)||S.find(s=>t.length>2&&s.name.toUpperCase().includes(t))}
+function stock(t){
+  const s=find(t),R=$("#res");
+  if(!V&&!B){R.innerHTML='<p class="t">The stock lists didn’t load</p><p>Reload the page to try again.</p>';return}
+  if(!t.trim()){R.innerHTML='<p class="t">Type a stock, or pick one of today’s</p><p class="mut">You’ll see how likely a wild day is, when results are due and anything you should know first.</p>';return}
+  const links=q=>`<div class="links"><a href="https://finance.yahoo.com/quote/${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">News and price</a>`;
+  if(!s){R.innerHTML=`<p class="t">“${esc(t.trim())}” isn’t on today’s lists</p><p class="mut">That doesn’t make it safe or a good buy. We tested 42 ways of picking stocks and none reliably beat owning them all.</p>`;return}
+  const v=s.v,b=s.b,al=[];
+  if(v){const c=v.closes,hi=Math.max(...c),now=c.at(-1);if(1-now/hi>=.7)al.push(`Down ${1-now/hi>.99?"over 99%":pct(1-now/hi)} from its 3-month high`);if(v.split)al.push(`${v.split[1]<v.split[2]?"Reverse split":"Split"} on ${day(v.split[0],SH)}`);const w=v.warn.filter(q=>q!=="payout");if(w.length)al.push("In the news: "+w.join(", "))}
+  if(b){if(b.off_hi<=-50&&!al.some(q=>q.startsWith("Down")))al.push(`Down ${Math.round(-b.off_hi)}% from its 6-month high`);if(b.vol>150)al.push("Extreme daily swings");if(b.dv<20)al.push("Few people trade it, so it can be hard to sell");if(b.price<3)al.push("Costs less than $3")}
+  const dl=[["Last price","$"+(v?v.price:b.price).toFixed(2)]];
+  if(v&&v.chance!=null)dl.push(["Chance of a wild day within 5 sessions",pct(v.chance)],["An ordinary stock",pct(V.base[v.kind]/100,1)],["A wild day means moving at least",pct(3*v.usual)]);
+  if(b)dl.push(["Usual daily move",b.atr.toFixed(1)+"%"],["Last month",sg(b.m1/100)]);
+  if(v&&v.due)dl.push(["Results",(v.sure?"":"around ")+day(v.due,SH)]);
+  R.innerHTML=`<p class="mut">${esc(s.sym)}, ${esc(s.name)}</p><p class="t">${v?"Careful: "+LIST[v.list]:"Moves a lot every day"}</p>${al.filter(Boolean).length?`<p class="al">${esc(al.filter(Boolean).join(". "))}.</p>`:""}<p>${v?v.list==="out"?"The big move may already be over, or be decided by the news. Read it first.":"The move can go either way. Buying the stocks on these lists lost money in the two-year test.":"It’s one of the cheap, volatile stocks we watch each morning. That is a warning about risk, not a tip."}</p><dl>${dl.map(q=>`<dt>${q[0]}</dt><dd>${esc(q[1])}</dd>`).join("")}</dl>${links(s.sym)}${v?`<a href="../volatility/#${encodeURIComponent(s.sym)}">See it in Tremor</a>`:`<a href="/acciones/#accion-${encodeURIComponent(s.sym)}">See its analysis (Spanish)</a>`}</div>`;
+}
+$("#ideas").innerHTML=[["Holding less when the market is shaky","Much smaller falls in almost every market tested, usually a bit less profit. This is what Autopilot does.","Useful",1],["Holding a broad fund and doing nothing","Earned the most in the end. You had to sit through falls of up to 55%.","Hard to beat",1],["Picking stocks","Past winners, dips, calm stocks, yearly highs, good results. 42 tests on about 590,000 cases.","0 passed"],["MACD + 200 EMA on stocks","Your strategy, on 5-minute, 15-minute, hourly and daily charts. Buying on daily charts made money, but less than the average stock in recent years. Shorting lost.","0 of 32 passed"],["The same strategy with more risk","Wild stocks and borrowed money, best of 72 versions. Gained in both halves of the test, but not clearly enough to rule out luck. It’s Turbo above.","Promising"],["Five times the money","Of 24 versions, most lost over 80% at some point.","Too dangerous"],["Other chart strategies on stocks","RSI, Bollinger, Supertrend, moving average crosses, breakouts, opening range and VWAP. Adding filters such as volume or market trend didn’t save them.","0 passed"],["Trading stocks every day","Dips, jumps, gaps and volume, held overnight, during the day or for a full day. Only the most traded stocks, 2017 to 2026.","0 passed"],["Trading crypto every hour","Of 20 versions, 19 failed and most were eaten by fees. The best one narrowly missed the pass mark. It’s the Fast trader above.","Almost"],["Following the crypto trend once a day","Made more than holding Bitcoin since 2022, with smaller falls, but failed one of the two later periods.","Almost"],["Chasing the strongest coins","Brilliant until 2021. Later it lost over 90%.","Failed"],["Trading the wild stocks","Six simple rules on three lists over two years, including betting against them.","0 of 18 passed"],["Buying dips in the whole market","Great on the old years, far behind just holding afterwards.","Failed"],["Switching to the strongest funds or sectors","Excellent until 2011, then well behind.","Failed"],["Selling when the trend turns down","Smaller falls, but it cost too much profit.","Not worth it"],["Borrowing to double the Nasdaq","High returns lately. It would have lost 99% between 2000 and 2002.","Too dangerous"]].map(q=>`<div class="idea"><h3>${q[0]}</h3><p>${q[1]}</p><b class="${q[3]?"yes":"no"}">${q[2]}</b></div>`).join("");
+$("#tot").value=store.get("tot")??"100";$("#has").value=store.get("has")??"0";$("#fee").value=store.get("fee")??"1";
+["tot","has","fee"].forEach(k=>$("#"+k).oninput=calc);
+$("#mk").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||!D)return;m=b.dataset.m;store.set("m",m);today();score();charts()};
+$("#fees").onchange=charts;$("#q").oninput=e=>stock(e.target.value);
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(b){$("#q").value=b.textContent;stock(b.textContent)}};
+// one tab at a time
+const TAB={now:["now"],record:["record"],day:["day","trader","past"],today:["today","calm","score"],stock:["stock"],works:["works","limits"]};
+function tab(jump){const h=location.hash.slice(1),k=Object.keys(TAB).find(k=>k===h||TAB[k].includes(h))||"now";for(const q in TAB)for(const i of TAB[q])$("#"+i).hidden=q!==k;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+k));if(jump){scrollTo({top:0,behavior:"instant"});tcharts();scharts();charts()}}
+addEventListener("hashchange",()=>tab(1));
+const load=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(u+" "+r.status);return r.json()});
+const again=()=>Promise.all([load("today.json").then(d=>{d.falls=d.signals.filter(q=>q.k===-1);d.signals=d.signals.filter(q=>q.k!==-1);N=d;helper()}),load("alerts.json").then(d=>{RL=d}).catch(console.error),HOME?load("told.json").then(d=>{TD=d}).catch(console.error):0]).then(record);
+again().then(keep).catch(e=>{console.error(e);$("#nh").textContent="Today’s list didn’t load";$("#np").textContent="Reload the page in a minute."});
+load("today_past.json").then(d=>{NP=d;helper();mine()}).catch(console.error);
+setInterval(()=>again().catch(()=>helper()),HOME?30000:300000);
+tab();
+load("stocks.json").then(d=>{Q=d;stocks();scharts()}).catch(e=>{console.error(e);$("#stick").textContent="The stock traders didn’t load. Reload the page."});
+load("stocks_past.json").then(d=>{QP=d;scharts()}).catch(console.error);
+load("trader.json").then(d=>{T=d;bots();trades();tcharts();live();setInterval(live,15000);document.addEventListener("visibilitychange",live);setInterval(()=>document.hidden||load("trader.json").then(n=>{if(n.now!==T.now){T=n;bots();trades();tcharts()}}).catch(()=>{}),300000)}).catch(e=>{console.error(e);$("#thead").textContent="The traders didn’t load. Reload the page."});
+load("past.json").then(d=>{P0=d;past();tcharts()}).catch(e=>{console.error(e);$("#tnote").textContent="The past test didn’t load."});
+{let q=innerWidth;addEventListener("resize",()=>{if(innerWidth!==q){q=innerWidth;tcharts();scharts()}})}
+load("data.json").then(d=>{D=d;today();score();charts();const old=(Date.now()/864e5-d.day)>5.5;$("#when").textContent=`Prices at the close of ${day(iso(d.day),LG)}. Decided again after every US market close.`;
+  if(old)$("#why").insertAdjacentHTML("afterend",`<p class="msg" style="color:var(--ink)">These numbers are from ${day(iso(d.day),LG)}. The update may have stopped, so don’t act on them.</p>`);
+  let q=innerWidth;addEventListener("resize",()=>{if(innerWidth!==q){q=innerWidth;charts()}})}).catch(e=>{console.error(e);$("#say").textContent="Today’s decision didn’t load";$("#why").textContent="Check your connection and reload the page."});
+Promise.allSettled([load("../volatility/data.json"),load("../stocks.json")]).then(([a,b])=>{
+  V=a.value||null;B=b.value||null;const M=new Map();
+  if(V)for(const k of Object.keys(LIST))for(const v of V[k]||[])M.set(v.sym,{sym:v.sym,name:v.name||"",v:{...v,list:k}});
+  if(B)for(const r of B.rows)M.set(r.sym,{...(M.get(r.sym)||{sym:r.sym,name:r.name||""}),b:r});
+  S=[...M.values()];const c=V?[...V.quiet.slice(0,4),...V.moving.slice(0,4),...V.otc.slice(0,2)]:S.slice(0,8);
+  $("#chips").innerHTML=c.map(v=>`<button type="button">${esc(v.sym)}</button>`).join("");stock($("#q").value)});
+}
+</script></body></html>
